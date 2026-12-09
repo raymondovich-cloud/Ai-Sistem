@@ -1,110 +1,109 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Экспериментальная визуальная концепция главной страницы AI System.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#070b13">
-  <title>AI.SYSTEM — Design Prototype 01</title>
-  <link rel="stylesheet" href="styles/base.css">
-  <script src="scripts/globe.js" defer></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дизайн-концепция AI System — интеллектуальная система для организации AI-инструментов и рабочих процессов.">
+  <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0b0b0a">
+  <title>AI.SYSTEM — System Architecture Concept</title>
+  <link rel="stylesheet" href="styles/base.css"><script src="scripts/architecture.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient--one" aria-hidden="true"></div>
-  <div class="ambient ambient--two" aria-hidden="true"></div>
+  <div class="page-grain" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="AI System — начало страницы">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span>AI<span class="brand-dot">.</span>SYSTEM</span>
-    </a>
-    <div class="header-status"><span class="status-pulse"></span> DIGITAL INTELLIGENCE ECOSYSTEM</div>
-    <a class="header-link" href="https://raymondovich.ru" target="_blank" rel="noreferrer">RAYMONDOVICH <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="#top" aria-label="AI System — начало страницы"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>AI<span class="brand-dot">.</span>SISTEM</span></a>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="#architecture">Архитектура</a><a href="#capabilities">Возможности</a><a href="#ecosystem">Экосистема</a></nav>
+    <a class="header-ecosystem" href="https://raymondovich.ru" target="_blank" rel="noopener noreferrer">RAYMONDOVICH <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
   </header>
-
   <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero page-shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> ONE SYSTEM. MANY INTELLIGENCES.</p>
-        <h1 id="hero-title">Интеллект,<br>который <span>работает<br>как система.</span></h1>
-        <p class="hero-description">AI.SYSTEM — концепция единой интеллектуальной среды, где специализированные AI-агенты и модели объединяются вокруг общих задач.</p>
-        <div class="hero-actions">
-          <a class="primary-button" href="#system">Исследовать систему <span aria-hidden="true">↗</span></a>
-          <span class="availability-note"><span class="note-dot"></span> Визуальная концепция продукта</span>
-        </div>
-        <div class="hero-index">
-          <span>01 / 04</span>
-          <span class="index-rule"></span>
-          <span>THE SYSTEM CONCEPT</span>
-        </div>
+        <p class="eyebrow"><span class="eyebrow-mark"></span> INTELLIGENCE, ORCHESTRATED</p>
+        <h1 id="hero-title">Интеллект,<br>собранный <em>в систему.</em></h1>
+        <p class="hero-lead">AI-инструменты, специализированные агенты и рабочие процессы — в единой логике взаимодействия.</p>
+        <div class="hero-actions"><a class="button button--primary" href="#architecture">Исследовать архитектуру <span aria-hidden="true">↘</span></a><span class="concept-note"><span></span> Концепция развивающегося продукта</span></div>
+        <div class="hero-meta"><span>01 — 05</span><span class="meta-rule"></span><span>AI SYSTEM OVERVIEW</span></div>
       </div>
-
-      <div class="globe-stage" aria-label="Визуализация концепции AI System">
-        <div class="globe-aura" aria-hidden="true"></div>
-        <div class="globe-orbit globe-orbit--one" aria-hidden="true"></div>
-        <div class="globe-orbit globe-orbit--two" aria-hidden="true"></div>
-        <div class="globe-fallback" aria-hidden="true">
-          <div class="globe-fallback__sphere">
-            <span class="fallback-node fallback-node--one"><i></i><b>AI Developer</b></span>
-            <span class="fallback-node fallback-node--two"><i></i><b>AI Analyst</b></span>
-            <span class="fallback-node fallback-node--three"><i></i><b>AI Assistant</b></span>
-            <span class="fallback-node fallback-node--four"><i></i><b>AI Researcher</b></span>
-            <span class="fallback-node fallback-node--five"><i></i><b>AI Manager</b></span>
-            <span class="fallback-node fallback-node--six"><i></i><b>ChatGPT</b></span>
-            <span class="fallback-node fallback-node--seven"><i></i><b>Claude</b></span>
-          </div>
+      <div class="hero-visual" aria-label="Концептуальная схема взаимодействия AI-компонентов">
+        <div class="visual-caption visual-caption--top"><span>01 / SYSTEM CORE</span><span>ARCHITECTURE PREVIEW</span></div>
+        <div class="architecture-art" aria-hidden="true">
+          <div class="art-orbit art-orbit--one"></div><div class="art-orbit art-orbit--two"></div>
+          <svg class="art-connections" viewBox="0 0 640 560" preserveAspectRatio="xMidYMid meet">
+            <defs><linearGradient id="flow" x1="0" x2="1"><stop offset="0" stop-color="#a77c4d" stop-opacity=".08"/><stop offset=".5" stop-color="#d7bd91" stop-opacity=".85"/><stop offset="1" stop-color="#a77c4d" stop-opacity=".08"/></linearGradient></defs>
+            <path class="connection connection--main" d="M320 280 C220 250 190 150 120 126"/><path class="connection connection--main" d="M320 280 C420 250 450 150 520 126"/><path class="connection connection--main" d="M320 280 C220 310 190 410 120 434"/><path class="connection connection--main" d="M320 280 C420 310 450 410 520 434"/>
+            <path class="connection-flow" d="M320 280 C220 250 190 150 120 126"/><path class="connection-flow" d="M320 280 C420 250 450 150 520 126"/><path class="connection-flow" d="M320 280 C220 310 190 410 120 434"/><path class="connection-flow" d="M320 280 C420 310 450 410 520 434"/>
+            <circle class="connection-point" cx="120" cy="126" r="4"/><circle class="connection-point" cx="520" cy="126" r="4"/><circle class="connection-point" cx="120" cy="434" r="4"/><circle class="connection-point" cx="520" cy="434" r="4"/>
+          </svg>
+          <div class="art-node art-node--core"><span class="core-orb"><i></i><i></i><i></i></span><span class="art-node-kicker">CENTRAL ORCHESTRATION</span><strong>AI.SYSTEM</strong><small>Единая логика системы</small></div>
+          <div class="art-node art-node--a"><span class="node-index">01</span><span class="node-glyph">↗</span><strong>Разработка</strong><small>AI Developer</small></div>
+          <div class="art-node art-node--b"><span class="node-index">02</span><span class="node-glyph">⌁</span><strong>Аналитика</strong><small>AI Analyst</small></div>
+          <div class="art-node art-node--c"><span class="node-index">03</span><span class="node-glyph">⌕</span><strong>Исследования</strong><small>AI Researcher</small></div>
+          <div class="art-node art-node--d"><span class="node-index">04</span><span class="node-glyph">◈</span><strong>Координация</strong><small>AI Manager</small></div>
+          <div class="art-signal art-signal--one"></div><div class="art-signal art-signal--two"></div>
         </div>
-        <canvas id="system-globe" aria-hidden="true"></canvas>
-        <div class="globe-core-label"><span class="core-pulse"></span><span>AI.SYSTEM</span><small>INTELLIGENCE CORE</small></div>
-        <div class="floating-label floating-label--top"><span class="label-line"></span><span>CONNECTED INTELLIGENCE</span></div>
-        <div class="floating-label floating-label--bottom"><span class="label-square"></span><span>ONE ECOSYSTEM / MULTIPLE AGENTS</span></div>
-        <div class="node-card" aria-live="polite">
-          <span class="node-card-kicker" id="node-category">AI AGENT / CONCEPT</span>
-          <strong id="node-title">AI Developer</strong>
-          <span id="node-description">Разработка и работа с кодом</span>
-        </div>
+        <div class="visual-caption visual-caption--bottom"><span>MODULAR INTELLIGENCE</span><span>CONCEPT / 2026</span></div>
       </div>
-      <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+      <a class="scroll-hint" href="#architecture"><span></span> ПРОКРУТИТЬ, ЧТОБЫ ИССЛЕДОВАТЬ</a>
     </section>
-
-    <section class="system-section" id="system" aria-labelledby="system-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> SYSTEM ARCHITECTURE / CONCEPT</p>
-          <h2 id="system-title">Не набор инструментов.<br><span>Единая среда.</span></h2>
+    <section class="section section--architecture" id="architecture" aria-labelledby="architecture-title">
+      <div class="page-shell">
+        <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-mark"></span> 02 / SYSTEM ARCHITECTURE</p><h2 id="architecture-title">Одна система.<br><em>Разные специализации.</em></h2></div><p class="section-intro">Архитектура показывает, как центральная система может распределять работу между специализированными ролями и внешними инструментами. Это модель целевого устройства, а не описание уже работающей автоматизации.</p></div>
+        <div class="architecture-layout">
+          <div class="architecture-map" aria-label="Интерактивная концептуальная схема архитектуры">
+            <div class="map-topline"><span>INTERACTION MODEL</span><span class="map-live"><i></i> CONCEPTUAL</span></div>
+            <div class="map-canvas">
+              <svg class="map-lines" viewBox="0 0 800 440" preserveAspectRatio="none" aria-hidden="true"><path d="M400 220 L160 92 M400 220 L640 92 M400 220 L160 348 M400 220 L640 348"/><path d="M160 92 L640 92 M160 348 L640 348" class="line-secondary"/><path class="map-flow" d="M400 220 L160 92 M400 220 L640 92 M400 220 L160 348 M400 220 L640 348"/></svg>
+              <button class="map-node map-node--central is-selected" type="button" data-architecture-node="core" aria-pressed="true"><span class="map-node-number">00</span><span class="map-node-icon">✳</span><strong>AI.SYSTEM</strong><small>Координация системы</small></button>
+              <button class="map-node map-node--top-left" type="button" data-architecture-node="developer" aria-pressed="false"><span class="map-node-number">01</span><span class="map-node-icon">↗</span><strong>Разработка</strong><small>AI Developer · концепция</small></button>
+              <button class="map-node map-node--top-right" type="button" data-architecture-node="analyst" aria-pressed="false"><span class="map-node-number">02</span><span class="map-node-icon">⌁</span><strong>Аналитика</strong><small>AI Analyst · концепция</small></button>
+              <button class="map-node map-node--bottom-left" type="button" data-architecture-node="researcher" aria-pressed="false"><span class="map-node-number">03</span><span class="map-node-icon">⌕</span><strong>Исследования</strong><small>AI Researcher · концепция</small></button>
+              <button class="map-node map-node--bottom-right" type="button" data-architecture-node="manager" aria-pressed="false"><span class="map-node-number">04</span><span class="map-node-icon">◈</span><strong>Координация</strong><small>AI Manager · концепция</small></button>
+            </div>
+            <div class="map-legend"><span><i class="legend-dot legend-dot--core"></i> Системный уровень</span><span><i class="legend-dot"></i> Концептуальные роли</span></div>
+          </div>
+          <aside class="architecture-detail" aria-live="polite"><p class="detail-kicker" id="detail-kicker">SYSTEM LAYER / 00</p><h3 id="detail-title">Центральная система</h3><p id="detail-copy">Предполагаемый координационный слой: принимает задачу, определяет необходимую последовательность действий и объединяет результаты.</p><div class="detail-divider"></div><p class="detail-footnote">Выбери модуль на схеме, чтобы посмотреть его предполагаемую роль.</p></aside>
         </div>
-        <p class="section-intro">На глобусе показаны условные узлы будущей системы. Агенты — роли внутри AI.SYSTEM, модели и инструменты — внешние технологии, которые могут использоваться в такой архитектуре.</p>
       </div>
-
-      <div class="network-panel">
-        <div class="network-column">
-          <span class="column-label">01 / SPECIALIZED AGENTS</span>
-          <div class="node-list" aria-label="Концептуальные AI-агенты">
-            <button class="node-chip is-active" type="button" data-node="developer"><span class="chip-indicator"></span><span><strong>AI Developer</strong><small>Разработка</small></span><span class="chip-arrow">↗</span></button>
-            <button class="node-chip" type="button" data-node="analyst"><span class="chip-indicator"></span><span><strong>AI Analyst</strong><small>Аналитика</small></span><span class="chip-arrow">↗</span></button>
-            <button class="node-chip" type="button" data-node="assistant"><span class="chip-indicator"></span><span><strong>AI Assistant</strong><small>Помощь и задачи</small></span><span class="chip-arrow">↗</span></button>
-            <button class="node-chip" type="button" data-node="researcher"><span class="chip-indicator"></span><span><strong>AI Researcher</strong><small>Исследования</small></span><span class="chip-arrow">↗</span></button>
-            <button class="node-chip" type="button" data-node="manager"><span class="chip-indicator"></span><span><strong>AI Manager</strong><small>Координация</small></span><span class="chip-arrow">↗</span></button>
-          </div>
+    </section>
+    <section class="section section--capabilities" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="page-shell">
+        <div class="section-heading section-heading--compact"><div><p class="eyebrow"><span class="eyebrow-mark"></span> 03 / APPLICATION AREAS</p><h2 id="capabilities-title">От задачи<br><em>к результату.</em></h2></div><p class="section-intro">Направления, для которых может развиваться система. Карточки описывают области применения, а не доступные сегодня функции.</p></div>
+        <div class="capability-grid">
+          <article class="capability-card capability-card--featured"><span class="card-number">01 / BUILD</span><span class="capability-symbol">⌘</span><h3>Разработка</h3><p>Помощь в создании, анализе и сопровождении программных решений.</p><span class="card-status">НАПРАВЛЕНИЕ РАЗВИТИЯ</span></article>
+          <article class="capability-card"><span class="card-number">02 / RESEARCH</span><span class="capability-symbol">⌕</span><h3>Исследования</h3><p>Поиск, структурирование и сопоставление информации.</p><span class="card-status">НАПРАВЛЕНИЕ РАЗВИТИЯ</span></article>
+          <article class="capability-card"><span class="card-number">03 / ANALYZE</span><span class="capability-symbol">⌁</span><h3>Аналитика</h3><p>Работа с данными, закономерностями и выводами.</p><span class="card-status">НАПРАВЛЕНИЕ РАЗВИТИЯ</span></article>
+          <article class="capability-card"><span class="card-number">04 / CREATE</span><span class="capability-symbol">✳</span><h3>Создание контента</h3><p>Поддержка подготовки и адаптации материалов для разных задач.</p><span class="card-status">НАПРАВЛЕНИЕ РАЗВИТИЯ</span></article>
+          <article class="capability-card"><span class="card-number">05 / AUTOMATE</span><span class="capability-symbol">⟲</span><h3>Автоматизация</h3><p>Проектирование последовательностей действий и повторяемых процессов.</p><span class="card-status">НАПРАВЛЕНИЕ РАЗВИТИЯ</span></article>
+          <article class="capability-card"><span class="card-number">06 / ORGANIZE</span><span class="capability-symbol">◫</span><h3>Управление задачами</h3><p>Координация контекста, этапов работы и итоговых материалов.</p><span class="card-status">НАПРАВЛЕНИЕ РАЗВИТИЯ</span></article>
         </div>
-        <div class="network-divider" aria-hidden="true"></div>
-        <div class="network-column network-column--tools">
-          <span class="column-label">02 / MODELS & TOOLS</span>
-          <div class="technology-list">
-            <span class="technology-tag technology-tag--blue">ChatGPT <i>MODEL / PLATFORM</i></span>
-            <span class="technology-tag technology-tag--violet">Claude <i>MODEL / PLATFORM</i></span>
-            <span class="technology-tag technology-tag--cyan">Gemini <i>MODEL / PLATFORM</i></span>
-            <span class="technology-tag technology-tag--orange">Codex <i>CODING AGENT / TOOL</i></span>
-          </div>
-          <p class="technology-note">Примеры внешних технологий для визуализации идеи. Наличие интеграций и доступность перечисленных инструментов в продукте не заявляются.</p>
+      </div>
+    </section>
+    <section class="section section--ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="page-shell ecosystem-layout">
+        <div class="ecosystem-copy"><p class="eyebrow"><span class="eyebrow-mark"></span> 04 / MODEL ECOSYSTEM</p><h2 id="ecosystem-title">Не одна модель.<br><em>Правильный инструмент.</em></h2><p class="section-intro">Внешние AI-модели и инструменты могут стать частью единой архитектуры — каждый со своей специализацией и областью применения.</p><p class="ecosystem-disclaimer">Примеры технологий. Интеграции с ними в AI System этим макетом не подтверждаются.</p></div>
+        <div class="provider-panel">
+          <div class="provider-panel-head"><span>EXTERNAL TECHNOLOGIES</span><span>ILLUSTRATIVE EXAMPLES</span></div>
+          <div class="provider-row"><span class="provider-monogram">O</span><span><strong>OpenAI</strong><small>ChatGPT · модели и инструменты</small></span><span class="provider-arrow">↗</span></div>
+          <div class="provider-row"><span class="provider-monogram">A</span><span><strong>Anthropic</strong><small>Claude · модели</small></span><span class="provider-arrow">↗</span></div>
+          <div class="provider-row"><span class="provider-monogram">G</span><span><strong>Google</strong><small>Gemini · модели</small></span><span class="provider-arrow">↗</span></div>
+          <div class="provider-row"><span class="provider-monogram">C</span><span><strong>Developer tools</strong><small>Codex и другие инструменты разработки</small></span><span class="provider-arrow">↗</span></div>
+          <div class="provider-panel-foot"><span class="provider-foot-dot"></span> Возможные внешние компоненты архитектуры</div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="page-shell roadmap-layout">
+        <div><p class="eyebrow"><span class="eyebrow-mark"></span> 05 / PRODUCT EVOLUTION</p><h2 id="roadmap-title">Развитие<br><em>без иллюзий.</em></h2><p class="section-intro">Показываем направление открыто: что уже подтверждено, что проектируется и что остаётся планом.</p></div>
+        <div class="roadmap-list">
+          <div class="roadmap-item"><span class="roadmap-state roadmap-state--current"></span><div><strong>Публичная концепция</strong><p>Описание назначения и принципов AI System.</p></div><span class="roadmap-label">ТЕКУЩИЙ ЭТАП</span></div>
+          <div class="roadmap-item"><span class="roadmap-state roadmap-state--design"></span><div><strong>Проектирование архитектуры</strong><p>Определение ролей, компонентов и границ системы.</p></div><span class="roadmap-label">ПРОЕКТИРОВАНИЕ</span></div>
+          <div class="roadmap-item"><span class="roadmap-state roadmap-state--planned"></span><div><strong>Первые пользовательские инструменты</strong><p>Конкретизация и реализация отдельных сценариев.</p></div><span class="roadmap-label">ПЛАН</span></div>
         </div>
       </div>
     </section>
   </main>
-
-  <footer class="prototype-footer">
-    <span>AI.SYSTEM / DESIGN PROTOTYPE 01</span>
-    <span>EXPLORATION — NOT A PRODUCTION SERVICE</span>
+  <footer class="site-footer">
+    <div class="page-shell footer-main"><a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>AI<span class="brand-dot">.</span>SISTEM</span></a><p>Интеллект, собранный в систему.</p><span class="footer-note">DESIGN CONCEPT / NOT A LIVE AI SERVICE</span></div>
+    <div class="page-shell footer-links"><a href="https://ai-sistem.ru">AI-SISTEM.RU</a><a href="https://ai-sistem.online">AI-SISTEM.ONLINE</a><a href="https://raymondovich.ru">RAYMONDOVICH.RU</a><a href="https://raymondovich.online">RAYMONDOVICH.ONLINE</a><a href="https://lifegame.site">LIFEGAME.SITE</a><a href="https://t.me/raymondovich_public">TELEGRAM</a></div>
   </footer>
-</body>
-</html>
+</body></html>
