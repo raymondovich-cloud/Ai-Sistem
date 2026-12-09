@@ -26,6 +26,7 @@ const signOutButton = document.querySelector("#sign-out");
 const recoveryPanel = document.querySelector("#recovery-panel");
 const recoveryForm = document.querySelector("#recovery-form");
 const newPasswordInput = document.querySelector("#new-password");
+const newPasswordConfirmInput = document.querySelector("#new-password-confirm");
 const recoveryStatus = document.querySelector("#recovery-status");
 
 let mode = "login";
@@ -274,6 +275,11 @@ recoveryForm.addEventListener("submit", async (event) => {
   if (passwordValidationMessage) {
     setMessage(recoveryStatus, passwordValidationMessage, "error");
     newPasswordInput.focus();
+    return;
+  }
+  if (password !== newPasswordConfirmInput.value) {
+    setMessage(recoveryStatus, "Пароли не совпадают. Проверьте оба поля.", "error");
+    newPasswordConfirmInput.focus();
     return;
   }
 
