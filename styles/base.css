@@ -207,3 +207,17 @@ h1 span,h2 span{color:#92979e}
 .auth-password-toggle:focus-visible{outline:2px solid #d5d8dc;outline-offset:-3px}
 .auth-password-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .auth-password-toggle svg[hidden]{display:none}
+
+
+/* Swipeable product directions carousel */
+.direction-carousel{max-width:860px;margin-inline:auto}
+.direction-track{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:16px}
+.direction-track::-webkit-scrollbar{display:none}
+.direction-track>.direction-card{flex:0 0 100%;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.direction-pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:22px}
+.direction-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#555b62;cursor:pointer;transition:width .2s,background .2s}
+.direction-dot.is-active{width:24px;border-radius:8px;background:#e5e7ea}
+.direction-dot:focus-visible{outline:2px solid #e5e7ea;outline-offset:5px}
+.direction-swipe-hint{margin:13px 0 0;text-align:center;color:#686e75;font-size:8px;font-weight:650;letter-spacing:.13em}
+@media(max-width:760px){.direction-carousel{margin-inline:0}.direction-track{gap:12px;border-radius:14px}.direction-track>.direction-card{padding:22px 20px}.direction-card h3{font-size:clamp(1.9rem,8vw,2.5rem)}}
+@media(prefers-reduced-motion:reduce){.direction-track{scroll-behavior:auto}.direction-dot{transition:none}}
