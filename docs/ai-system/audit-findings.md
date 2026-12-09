@@ -2,7 +2,7 @@
 
 **Audit version:** 1.6.0  
 **Last verified:** 2026-12-10  
-**Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow, and the public Bybit market-data ticker.
+**Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow, and public Bybit market-data ticker.
 
 ## 1. Executive summary
 
