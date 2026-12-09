@@ -78,7 +78,7 @@ jobs:
           done
 
   pull-request-gate:
-    name: 6. Pull request gate
+    name: 7. Pull request gate
     if: github.event_name == 'pull_request'
     needs:
       - html
