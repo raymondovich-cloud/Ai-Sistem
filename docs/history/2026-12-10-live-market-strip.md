@@ -14,6 +14,6 @@
 
 ## Ограничения
 
-Подключение выполняется непосредственно из браузера посетителя. Прокси и альтернативный источник не настроены. CSP в репозитории не обнаружена; если политика будет введена, в `connect-src` нужно разрешить `wss://stream.bybit.com` и `https://api.bybit.com`. Внешние response headers и доступность Bybit из разных регионов не проверялись.
+Подключение выполняется непосредственно из браузера посетителя. Прокси и альтернативный источник не настроены. CSP в репозитории не обнаружена, а в Cloudflare нет response-header transform ruleset; live HTTP response header отдельно не проверялся. Если политика будет введена, в `connect-src` нужно разрешить `wss://stream.bybit.com` и `https://api.bybit.com`. Внешние response headers и доступность Bybit из разных регионов не проверялись.
 
 Подробности: [live-market-strip.md](../ai-system/live-market-strip.md).
