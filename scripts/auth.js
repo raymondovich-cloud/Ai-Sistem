@@ -141,7 +141,7 @@ authForm.addEventListener("submit", async (event) => {
       return;
     }
 
-    setMessage(authStatus, "Аккаунт создан. Проверьте почту и перейдите по ссылке подтверждения, чтобы завершить регистрацию.", "success");
+    setMessage(authStatus, "Если адрес можно зарегистрировать, на него придёт письмо со ссылкой для подтверждения. Проверьте почту, чтобы завершить регистрацию.", "success");
     authForm.reset();
     return;
   }
