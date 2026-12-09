@@ -52,7 +52,7 @@
   let heartbeatTimer = 0;
   let reconnectTimer = 0;
   let reconnectDelay = 2000;
-  let historyController = null;
+  const historyControllers = new Map();
 
   function hash(value) {
     const x = Math.sin(value * 127.1 + 311.7) * 43758.5453;
@@ -182,18 +182,21 @@
     if (feed.status !== "live") {
       feed.last = feed.candles[feed.candles.length - 1][1];
       feed.display = feed.last;
+    } else {
+      updateCandleFromTicker(feed);
     }
     feed.rangeReady = false;
   }
 
   function loadHistory(feed) {
-    if (historyController) historyController.abort();
-    historyController = new AbortController();
+    historyControllers.get(feed.symbol)?.abort();
+    const controller = new AbortController();
+    historyControllers.set(feed.symbol, controller);
     const url = HISTORY_URL +
       "?category=spot&symbol=" + encodeURIComponent(feed.symbol) +
       "&interval=1&limit=16";
 
-    fetch(url, { signal: historyController.signal, cache: "no-store" })
+    fetch(url, { signal: controller.signal, cache: "no-store" })
       .then(response => {
         if (!response.ok) throw new Error("Bybit history request failed");
         return response.json();
@@ -207,6 +210,11 @@
       .catch(error => {
         if (error.name !== "AbortError") {
           // Keep the live socket available; the ticker can still provide current prices.
+        }
+      })
+      .finally(() => {
+        if (historyControllers.get(feed.symbol) === controller) {
+          historyControllers.delete(feed.symbol);
         }
       });
   }
@@ -295,9 +303,11 @@
 
   function closeSocket() {
     clearNetworkTimers();
-    if (historyController) {
-      historyController.abort();
-      historyController = null;
+    historyControllers.forEach(controller => controller.abort());
+    historyControllers.clear();
+    if (!SIM_FALLBACK) {
+      BTC.status = "connecting";
+      ETH.status = "connecting";
     }
     if (socket) {
       const activeSocket = socket;
@@ -441,7 +451,7 @@
     const candleWidth = 8.5;
     const chartX = x + item.width - 16 * candleWidth;
     const count = candles.length;
-    const shift = 1 - ease(Math.min(1, (time * 1000 - feed.shiftAt) / 700));
+    const shift = 1 - ease(Math.min(1, (performance.now() - feed.shiftAt) / 700));
     const pulse = (time * 1.2) % 1;
     const range = Math.max(feed.max - feed.min, Math.max(feed.last, 1) * 1e-4);
     const yFor = price => CENTER_Y + 27 - (price - feed.min) / range * 54;
