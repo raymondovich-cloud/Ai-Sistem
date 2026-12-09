@@ -331,6 +331,10 @@
   function connect() {
     if (!canConnect() || socket) return;
 
+    // REST history is independent of the WebSocket and can still render if WS is blocked.
+    loadHistory(BTC);
+    loadHistory(ETH);
+
     let activeSocket;
     try {
       activeSocket = new WebSocket(WS_URL);
@@ -347,8 +351,6 @@
       }
       reconnectDelay = 2000;
       activeSocket.send(JSON.stringify({ op: "subscribe", args: TOPICS }));
-      loadHistory(BTC);
-      loadHistory(ETH);
       heartbeatTimer = window.setInterval(() => {
         if (activeSocket.readyState === WebSocket.OPEN) {
           activeSocket.send(JSON.stringify({ op: "ping" }));
