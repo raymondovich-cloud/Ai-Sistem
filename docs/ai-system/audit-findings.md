@@ -1,8 +1,8 @@
 # AI-SISTEM — Implementation Audit
 
 **Audit version:** 1.6.0  
-**Last verified:** 2026-12-09  
-**Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow.
+**Last verified:** 2026-12-10  
+**Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow, and the public Bybit market-data ticker.
 
 ## 1. Executive summary
 
@@ -36,7 +36,6 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Application profile database | No full profile table | Not implemented; username mapping is not a profile system |
 | Roles and authorization | No role model or product RLS policies | Not implemented |
 | Private product routes/API | No server-side page protection or general private API | Not implemented |
-| Live spot price display | `scripts/market-strip.js` | Public Bybit spot ticker and 1-minute candle history are rendered in the browser; this is market-data display only |
 | Demonstration ticker blocks | `scripts/market-strip.js` | SIGNAL, STRATEGY, AI EXPERTS, TASKS, and BACKTEST → DEMO → LIVE are visual demonstrations, not live product state |
 | Crypto-market analysis | Described on landing page | Product direction; not implemented in this repository |
 | Futures signals via Telegram | Described as target capability | Not implemented / availability not established |
@@ -65,6 +64,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 6. Test new registration, unique username enforcement, email confirmation, email sign-in, username sign-in, reload/session persistence, the dedicated email-only password recovery request, password update, and sign-out on the deployed domain.
 7. Verify GitHub Pages deployment and public browser rendering independently.
 8. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
+9. Test direct Bybit WebSocket and REST connectivity from representative visitor networks and regions; decide separately whether a proxy or alternate data provider is needed.
 
 ## 5. Confirmed limitations
 
