@@ -1,7 +1,7 @@
 # AI System — Agent Contract
 
-**Document version:** 1.0.0  
-**Status:** Initial baseline  
+**Document version:** 1.1.0  
+**Status:** Documentation workflow established  
 **Repository:** `raymondovich-cloud/Ai-Sistem`  
 **Default branch:** `main`  
 **Public domain:** `ai-sistem.ru`
@@ -23,7 +23,7 @@ Do not copy code, credentials, data, or responsibilities between these projects 
 
 ## 2. Verified repository baseline
 
-At the time this contract was created, the default branch contained:
+At the time of the initial repository inspection, the default branch contained:
 
 - `README.md`: short product description and ecosystem links.
 - `index.html`: a standalone static HTML landing page with inline CSS.
@@ -128,7 +128,21 @@ Do not alter DNS or hosting settings merely to clear a pending status without id
 - Clearly label planned, experimental, unavailable, and production-ready functionality.
 - Do not publish unsupported performance, security, privacy, pricing, or reliability claims.
 
-## 9. Definition of done
+## 9. Documentation system
+
+Follow [the documentation maintenance skill](agent-skill/documentation-maintenance.md) whenever the project status, architecture, implementation findings, release information, or documentation policy changes.
+
+Documentation hierarchy:
+
+- `README.md`: current status, product-version state, documentation version, latest significant update, and links. It is not a changelog.
+- `docs/ai-system/architecture.md`: current and intended architecture, clearly separating implemented from planned.
+- `docs/ai-system/audit-findings.md`: evidence-based implementation state, limitations, and blockers.
+- `docs/history/`: dated significant milestones and superseded historical records.
+- `docs/agent-skill/`: task-specific agent procedures.
+
+When a significant milestone occurs, update the authoritative detailed document first, then the audit if affected, then replace the README latest-update snapshot, and add a dated history entry. Keep product release versions separate from documentation-system versions. Do not invent a product version before a real release.
+
+## 10. Definition of done
 
 A task is complete only when:
 
@@ -139,7 +153,7 @@ A task is complete only when:
 - Deployment or external configuration is not claimed as successful without independent verification.
 - The final report accurately describes what changed and what remains outstanding.
 
-## 10. Skill index
+## 11. Skill index
 
 Use the smallest relevant skill set for the task:
 
@@ -147,3 +161,4 @@ Use the smallest relevant skill set for the task:
 - [Static website development](agent-skill/static-website.md)
 - [GitHub Pages and custom domains](agent-skill/github-pages-domain.md)
 - [AI product scope and safety](agent-skill/ai-product-safety.md)
+- [Documentation maintenance](agent-skill/documentation-maintenance.md)
