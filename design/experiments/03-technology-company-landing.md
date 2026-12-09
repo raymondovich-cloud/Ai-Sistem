@@ -1,6 +1,6 @@
 # Experiment 03 — Compact technology company landing page
 
-**Status:** Revised for user review
+**Status:** Compact navigation and wordmark revision implemented on main
 **Preview:** `/design/`
 
 ## Goal
@@ -9,7 +9,7 @@ Present AI.SYSTEM as a technology company and public product, not as the authent
 ## User direction
 - Shorten the page substantially and reduce excessive vertical scrolling.
 - Return to near-black graphite tones with clear orange accents.
-- Replace the small dropdown navigation with a right-side overlay drawer inspired by the supplied mobile menu reference.
+- Use a compact, minimal row treatment inside the right-side overlay drawer while preserving its width.
 - Preserve the header and ecosystem footer visual language.
 - Keep the landing page separate from future authentication and product workspace routes.
 
@@ -17,6 +17,8 @@ Present AI.SYSTEM as a technology company and public product, not as the authent
 - Reduced the content to a compact hero, product statement, approach, and development status.
 - Replaced champagne/copper palette with black, neutral gray, and orange.
 - Added a full-height right-side menu panel, dimmed backdrop, close button, Escape handling, focus return, and background scroll lock.
+- Reduced navigation row height and typography without changing the panel width.
+- Changed the visible brand spelling to AI-SYSTEM and replaced the former diamond mark with a compact three-line symbol.
 - Kept all ecosystem footer links.
 - No authentication, plugins, downloads, social accounts, or other unimplemented product actions are presented as available.
 
@@ -26,4 +28,4 @@ Present AI.SYSTEM as a technology company and public product, not as the authent
 - Confirm orange accent intensity and overall visual balance.
 
 ## Decision
-Pending user review. This concept remains isolated in `design/` and is not production code.
+The design preview remains isolated in `design/` and is not production code. The latest visual revision is committed to `main`; browser/device rendering still requires review.
