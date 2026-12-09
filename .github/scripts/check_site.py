@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -344,17 +345,105 @@ def check_secrets() -> bool:
     return True
 
 
+
+class LocalizationParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.texts: list[str] = []
+        self.attributes: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        value = data.strip()
+        if value and re.search(r"[А-Яа-яЁё]", value):
+            self.texts.append(value)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for name, value in attrs:
+            if name in {"aria-label", "placeholder", "title", "content"} and value:
+                if re.search(r"[А-Яа-яЁё]", value):
+                    self.attributes.append(value)
+
+
+def check_i18n() -> bool:
+    errors: list[str] = []
+    i18n_path = ROOT / "scripts/i18n.js"
+    try:
+        i18n_source = i18n_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        print(f"Localization check failed: {exc}")
+        return False
+
+    match = re.search(r"const ru = (\\{.*?\\});\\s*let language", i18n_source, re.DOTALL)
+    if not match:
+        print("Localization check failed: unable to locate the RU dictionary.")
+        return False
+    try:
+        dictionary = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        print(f"Localization check failed: RU dictionary is not valid JSON: {exc}")
+        return False
+
+    normalized_keys = {key.strip() for key in dictionary}
+    script_paths = (
+        "scripts/auth.js",
+        "scripts/password-recovery.js",
+        "scripts/landing.js",
+    )
+    for relative_path in script_paths:
+        path = ROOT / relative_path
+        if not path.is_file():
+            errors.append(f"{relative_path}: required localization source is missing")
+            continue
+        source = path.read_text(encoding="utf-8")
+        for value in re.findall(r'"([^"\\n]*[А-Яа-яЁё][^"\\n]*)"', source):
+            if value.strip() not in normalized_keys:
+                errors.append(f"{relative_path}: missing RU dictionary entry: {value}")
+
+    for path in production_html_files():
+        parser = LocalizationParser()
+        try:
+            parser.feed(path.read_text(encoding="utf-8"))
+            parser.close()
+        except Exception as exc:
+            errors.append(f"{path}: unable to inspect localized content: {exc}")
+            continue
+        for value in parser.texts + parser.attributes:
+            if value.strip() not in normalized_keys:
+                errors.append(f"{path.relative_to(ROOT)}: missing RU dictionary entry: {value}")
+
+    landing = ROOT / "index.html"
+    if landing.is_file() and r"\\n" in landing.read_text(encoding="utf-8"):
+        errors.append("index.html: literal backslash-n sequence found")
+    if "Object.fromEntries" in i18n_source:
+        errors.append("scripts/i18n.js: automatic reverse dictionary is not allowed")
+    for required in ("new MutationObserver", "originalText", "originalAttributes", "ai-sistem-language"):
+        if required not in i18n_source:
+            errors.append(f"scripts/i18n.js: missing expected localization behavior: {required}")
+
+    if errors:
+        print("Localization coverage check failed:")
+        for error in errors:
+            print(f"  - {error}")
+        return False
+    print(
+        f"Localization coverage check passed: {len(dictionary)} RU strings, "
+        f"{len(production_html_files())} production page(s), and {len(script_paths)} scripts."
+    )
+    return True
+
+
 CHECKS = {
     "html": check_html,
     "links": check_links,
     "css": check_css,
     "structure": check_structure,
     "secrets": check_secrets,
+    "i18n": check_i18n,
 }
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in CHECKS:
-        print("Usage: python3 .github/scripts/check_site.py {html|links|css|structure|secrets}")
+        print("Usage: python3 .github/scripts/check_site.py {html|links|css|structure|secrets|i18n}")
         raise SystemExit(2)
     raise SystemExit(0 if CHECKS[sys.argv[1]]() else 1)
