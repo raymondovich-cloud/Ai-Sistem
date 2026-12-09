@@ -32,8 +32,11 @@ The production website is a static website published by GitHub Pages from `main`
 - `index.html` — public landing page presenting the two product directions.
 - `styles/base.css` — shared production visual system, including account UI styles.
 - `scripts/landing.js` — interaction layer for the navigation drawer.
-- `scripts/auth.js` — browser-side Supabase Auth flows and username sign-in request.
-- `auth/index.html` — registration, email/username sign-in, password recovery, password visibility controls, and account session state.
+- `scripts/supabase-client.js` — shared browser Supabase client configuration.
+- `scripts/auth.js` — registration, email/username sign-in, recovery-link handling, and account session state.
+- `scripts/password-recovery.js` — email-only password-reset request from the dedicated recovery page.
+- `auth/index.html` — registration, email/username sign-in, password-reset callback/new-password form, password visibility controls, and account session state.
+- `auth/recovery/index.html` — dedicated password-reset request page requiring an email address.
 - `supabase/migrations/` — versioned database schema changes.
 - `supabase/functions/username-sign-in/index.ts` — server-side username-to-Auth sign-in flow.
 - `supabase/config.toml` — Edge Function JWT verification configuration.
@@ -85,7 +88,7 @@ The dedicated Supabase project is `AI-SISTEM.ru`, reference `vyrbjbmxtqahtwmnulm
 - Username + password uses the `username-sign-in` Edge Function to resolve the username to the user's Auth email, authenticate with Supabase Auth, and return a session.
 - The browser stores the returned session through `supabase.auth.setSession`.
 - Supabase JS maintains the persistent browser session and automatic token refresh.
-- Password reset is requested by email; recovery updates the password through `updateUser`.
+- Password reset is requested from `/auth/recovery/`, which requires a valid email address and sends the Supabase recovery email with a redirect to `/auth/`; the recovery callback updates the password through `updateUser`.
 - Registration and password recovery validate a minimum of 8 characters, one lowercase Latin letter, one uppercase Latin letter, one digit, and one supported special character. The matching Supabase Auth password policy must also be enabled in the project dashboard for server-side enforcement.
 - Sign-out uses Supabase Auth `signOut`.
 
