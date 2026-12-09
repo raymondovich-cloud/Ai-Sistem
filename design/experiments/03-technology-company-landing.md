@@ -1,6 +1,6 @@
 # Experiment 03 — Compact technology company landing page
 
-**Status:** Reference-matched A/S monogram is in the design preview on main
+**Status:** Monochrome direction inspired by the supplied Orca reference is in design preview
 **Preview:** `/design/`
 
 ## Goal
@@ -8,17 +8,17 @@ Present AI-SISTEM as a technology company and public product, not as the authent
 
 ## User direction
 - Shorten the page substantially and reduce excessive vertical scrolling.
-- Return to near-black graphite tones with clear orange accents.
+- Use a strict monochrome palette: near-black, charcoal, neutral gray, and white; no orange accents.
 - Use a compact, minimal row treatment inside the right-side overlay drawer while preserving its width.
-- Preserve the header and ecosystem footer visual language.
+- Use a restrained technology-site visual language: centered typography, thin separators, outlined controls, white primary action, and a framed workspace concept.
 - Keep the landing page separate from future authentication and product workspace routes.
 
 ## Implementation
 - Reduced the content to a compact hero, product statement, approach, and development status.
-- Replaced champagne/copper palette with black, neutral gray, and orange.
+- Replaced the orange-accent direction with a monochrome black, charcoal, gray, and white palette.
 - Added a full-height right-side menu panel, dimmed backdrop, close button, Escape handling, focus return, and background scroll lock.
-- Reduced navigation row height and typography without changing the panel width.
-- Retained the AI-SISTEM wordmark and replaced the header symbol with a compact A/S monogram traced from the user's supplied reference image. The letterforms, overlap, diagonal slash, white color, and black negative space follow the reference; no gradient or extra effects are applied. The footer mark remains unchanged.
+- Simplified navigation and controls into restrained outlined elements; kept the menu interaction and responsive behavior.
+- Retained the approved A/S mark and AI-SISTEM wordmark in the header and footer.
 - Kept all ecosystem footer links.
 - No authentication, plugins, downloads, social accounts, or other unimplemented product actions are presented as available.
 
