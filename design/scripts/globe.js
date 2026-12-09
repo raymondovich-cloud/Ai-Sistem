@@ -3,6 +3,7 @@
   if (!canvas) return;
 
   const context = canvas.getContext("2d", { alpha: true });
+  const stage = canvas.closest(".globe-stage");
   if (!context) return;
 
   const nodes = [
@@ -57,6 +58,7 @@
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     draw();
+    if (stage) stage.classList.add("globe-ready");
   }
 
   function project(lat, lon, cx, cy, radius) {
@@ -98,10 +100,10 @@
     context.fill();
 
     const sphere = context.createRadialGradient(cx - radius * .32, cy - radius * .4, radius * .04, cx + radius * .16, cy + radius * .12, radius * 1.18);
-    sphere.addColorStop(0, "#173d58");
-    sphere.addColorStop(.38, "#102b43");
-    sphere.addColorStop(.78, "#091a2b");
-    sphere.addColorStop(1, "#050d18");
+    sphere.addColorStop(0, "#286d8f");
+    sphere.addColorStop(.38, "#164763");
+    sphere.addColorStop(.78, "#0b263c");
+    sphere.addColorStop(1, "#061321");
     context.fillStyle = sphere;
     context.beginPath();
     context.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -120,7 +122,7 @@
     context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
     context.lineWidth = .75;
-    context.strokeStyle = "rgba(112, 203, 235, .17)";
+    context.strokeStyle = "rgba(144, 225, 250, .27)";
     for (let latitude = -60; latitude <= 60; latitude += 30) {
       const y = cy - Math.sin(radians(latitude)) * radius;
       const rx = Math.cos(radians(latitude)) * radius;
@@ -150,10 +152,10 @@
     context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
     context.restore();
 
-    context.strokeStyle = "rgba(107, 218, 247, .48)";
+    context.strokeStyle = "rgba(129, 224, 255, .78)";
     context.lineWidth = 1;
-    context.shadowBlur = 17;
-    context.shadowColor = "rgba(70, 193, 231, .55)";
+    context.shadowBlur = 25;
+    context.shadowColor = "rgba(70, 193, 231, .82)";
     context.beginPath();
     context.arc(cx, cy, radius, 0, Math.PI * 2);
     context.stroke();
