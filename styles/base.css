@@ -118,14 +118,11 @@ h1 span,h2 span{color:#92979e}.hero h1 span{color:#f4f4f5}
 .faq-item[open] summary::after{content:"−"}
 .faq-item p{margin:0;padding:0 24px 15px 0;color:#969ba2;font-size:12px;line-height:1.65}
 .menu-community{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
-.menu-github{min-height:34px;display:flex;align-items:center;gap:12px;color:#dfe1e4;font-size:13px;font-weight:560}
-.menu-github svg{width:22px;height:22px;flex:none;color:#e7e9ec}
-.menu-github .menu-action-arrow{margin-left:auto}
-.menu-github:hover{color:#fff}
-.menu-youtube{min-height:34px;display:flex;align-items:center;gap:12px;margin-top:7px;color:#dfe1e4;font-size:13px;font-weight:560}
-.menu-youtube svg{width:22px;height:22px;flex:none;color:#e7e9ec}
-.menu-youtube .menu-action-arrow{margin-left:auto}
-.menu-youtube:hover{color:#fff}
+.menu-social-link{min-height:34px;display:flex;align-items:center;gap:12px;margin-top:7px;color:#dfe1e4;font-size:13px;font-weight:560;transition:color .2s}
+.menu-social-link:first-child{margin-top:0}
+.menu-social-link svg{width:22px;height:22px;flex:none;color:#e7e9ec}
+.menu-social-link .menu-action-arrow{margin-left:auto}
+.menu-social-link:hover{color:#fff}
 .menu-ecosystem{display:inline-flex;align-items:center;gap:6px;margin:9px 0 0 34px;color:#858a91;font-size:11px;line-height:1.5;transition:color .2s}
 .menu-ecosystem:hover{color:#e5e7ea}
 .menu-ecosystem span{font-size:12px}
