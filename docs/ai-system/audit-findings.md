@@ -1,6 +1,6 @@
 # AI-SISTEM — Implementation Audit
 
-**Audit version:** 1.6.0  
+**Audit version:** 1.7.0  
 **Last verified:** 2026-12-10  
 **Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow, and public Bybit market-data ticker.
 
@@ -16,7 +16,9 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 
 | Area | Verified source state | Assessment |
 |---|---|---|
-| Public landing | Root `index.html`, two product-direction descriptions | Implemented as static presentation |\n| Language support | `scripts/i18n.js`, header controls on public pages | RU/EN client-side localization and browser preference persistence; verify full coverage and browser behavior |
+| Public landing | Root `index.html`, two product-direction descriptions | Implemented as static presentation |
+| Language support | `scripts/i18n.js`, header controls on public pages | RU/EN localization; dynamic text and supported attributes retain canonical source values; no reverse dictionary |
+| Language coverage | Auth messages, page metadata, navigation ARIA labels | Known missing auth translations and page descriptions added; full browser coverage remains unverified |
 | Visual system | `styles/base.css`, monochrome palette | Implemented |
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
 | Navigation drawer and product carousel | `scripts/landing.js` | Implemented in source |
@@ -45,7 +47,19 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Payments/subscriptions | Not found | Not implemented |
 | Automated quality checks | `.github/scripts/check_site.py` and workflow | Implemented; branch workflow result must be inspected |
 
-## 3. Supabase project
+## 3. Language localization audit
+
+The localization mechanism was revised after a source-level functional audit.
+
+- Russian strings are canonical source values. The runtime no longer creates a reverse dictionary with potentially colliding English keys.
+- Original text is retained per DOM text node; supported attributes are retained per element and attribute name.
+- Dynamic text-node and attribute mutations are captured before translation, allowing the interface to return to the original Russian value when the language changes back.
+- English translations were added for the previously missing authentication validation/error/status messages, page descriptions, and accessible navigation labels.
+- `index.html` literal `\\n` sequences were replaced with actual line breaks.
+
+**Verification boundary:** these findings are based on source inspection. The repository workflow does not execute a real browser. RU→EN→RU, EN→RU→EN, persistence after reload, Safari/Chrome rendering, and live Supabase authentication scenarios remain unverified until browser testing is run.
+
+## 4. Supabase project
 
 - Project: `AI-SISTEM.ru`
 - Project reference: `vyrbjbmxtqahtwmnulmu`
@@ -54,7 +68,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 - Browser client uses the public project URL and publishable key only.
 - Username lookup uses the Edge Function's server-side secret key; no secret is stored in Git or browser code.
 
-## 4. Required external configuration and open checks
+## 5. Required external configuration and open checks
 
 1. Confirm the Supabase Site URL is `https://ai-sistem.ru`.
 2. Confirm the exact redirect URL `https://ai-sistem.ru/auth/` is in the Auth redirect allow list.
@@ -66,7 +80,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 8. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
 9. Test direct Bybit WebSocket and REST connectivity from representative visitor networks and regions; decide separately whether a proxy or alternate data provider is needed.
 
-## 5. Confirmed limitations
+## 6. Confirmed limitations
 
 - Authentication is client-side on a static GitHub Pages site, with username resolution handled by one Supabase Edge Function.
 - A publishable key is public by design; the secret key is confined to the Edge Function environment.
@@ -81,7 +95,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 - The automated CSS check is not a full CSS parser; the secret scan is pattern-based.
 - Repository source checks do not prove successful email delivery or live authentication.
 
-## 6. Open work
+## 7. Open work
 
 1. Complete Supabase Auth URL and SMTP configuration.
 2. Run end-to-end registration and authentication tests, including username sign-in, on the deployed domain.
@@ -89,6 +103,6 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 4. Define profile data, roles, authorization rules, and RLS only when the corresponding user-facing functionality is specified.
 5. Independently verify the Pages deployment and public rendering.
 
-## 7. Audit maintenance
+## 8. Audit maintenance
 
 Update this file when implementation, architecture, security boundaries, or deployment evidence materially changes. Keep historical details in `docs/history/`.
