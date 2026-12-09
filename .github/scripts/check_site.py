@@ -345,7 +345,6 @@ def check_secrets() -> bool:
     return True
 
 
-
 class LocalizationParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
