@@ -1,6 +1,6 @@
 # AI-SISTEM — Implementation Audit
 
-**Audit version:** 1.5.0  
+**Audit version:** 1.6.0  
 **Last verified:** 2026-12-09  
 **Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow.
 
@@ -19,7 +19,8 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Public landing | Root `index.html`, two product-direction descriptions | Implemented as static presentation |
 | Visual system | `styles/base.css`, monochrome palette | Implemented |
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
-| Navigation drawer | `scripts/landing.js` | Implemented in source |
+| Navigation drawer and product carousel | `scripts/landing.js` | Implemented in source |
+| Live market ticker | `scripts/market-strip.js`, `index.html`, `styles/base.css` | Browser-side Bybit public spot WebSocket and REST history for BTC/USDT and ETH/USDT; read-only market display |
 | Documentation page | `docs/index.html` | Introductory static page |
 | Authentication UI | `auth/index.html`, `auth/recovery/index.html` | Registration, email/username sign-in, dedicated email-only password-reset request page, explicit recovery callback screen with password confirmation, password visibility and password-rule hints |
 | Supabase client | `scripts/supabase-client.js` | Shared browser client uses project URL and publishable key; imported by account and recovery pages |
@@ -35,6 +36,8 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Application profile database | No full profile table | Not implemented; username mapping is not a profile system |
 | Roles and authorization | No role model or product RLS policies | Not implemented |
 | Private product routes/API | No server-side page protection or general private API | Not implemented |
+| Live spot price display | `scripts/market-strip.js` | Public Bybit spot ticker and 1-minute candle history are rendered in the browser; this is market-data display only |
+| Demonstration ticker blocks | `scripts/market-strip.js` | SIGNAL, STRATEGY, AI EXPERTS, TASKS, and BACKTEST → DEMO → LIVE are visual demonstrations, not live product state |
 | Crypto-market analysis | Described on landing page | Product direction; not implemented in this repository |
 | Futures signals via Telegram | Described as target capability | Not implemented / availability not established |
 | Demo-account strategy testing | Described as target capability | Not implemented / availability not established |
@@ -71,6 +74,9 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 - Auth user metadata is not an authorization source.
 - Accounts created before username registration was deployed do not automatically have a username mapping and can continue to use email.
 - No full application profile, roles, permissions, protected routes, subscriptions, or product data API are implemented.
+- The Bybit ticker uses public endpoints directly from the visitor's browser. Availability may vary by network or region; there is no proxy or alternate data provider. The component shows `CONNECTING` instead of simulated prices in production when live data is unavailable.
+- The ticker's signal, strategy, AI-expert, task-counter, and pipeline blocks are illustrative only; they do not represent actual AI jobs, trading signals, or execution stages.
+- No Content-Security-Policy declaration was found in repository source. External hosting/edge response headers were not checked as part of this source audit.
 - A successful authentication does not grant authorization to future product data.
 - The automated CSS check is not a full CSS parser; the secret scan is pattern-based.
 - Repository source checks do not prove successful email delivery or live authentication.
