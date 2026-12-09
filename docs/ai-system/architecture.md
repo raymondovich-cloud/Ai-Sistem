@@ -1,6 +1,6 @@
 # AI-SISTEM — Architecture
 
-**Document version:** 1.4.0  
+**Document version:** 1.5.0  
 **Status:** Public website with Supabase email and username authentication  
 **Last verified:** 2026-12-09  
 **Repository:** `raymondovich-cloud/Ai-Sistem`
@@ -31,7 +31,8 @@ The production website is a static website published by GitHub Pages from `main`
 
 - `index.html` — public landing page presenting the two product directions.
 - `styles/base.css` — shared production visual system, including account UI styles.
-- `scripts/landing.js` — interaction layer for the navigation drawer.
+- `scripts/landing.js` — interaction layer for the navigation drawer and product-direction carousel.
+- `scripts/market-strip.js` — isolated canvas component for the live BTC/USDT and ETH/USDT spot ticker.
 - `scripts/supabase-client.js` — shared browser Supabase client configuration.
 - `scripts/auth.js` — registration, email/username sign-in, recovery-link handling, and account session state.
 - `scripts/password-recovery.js` — email-only password-reset request from the dedicated recovery page.
@@ -104,13 +105,15 @@ Required project URL and SMTP configuration is documented in [authentication.md]
 
 ## 6. Current capability boundary
 
-The public site provides the product landing page for the two directions, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, and Supabase account registration/sign-in by email or username.
+The public site provides the product landing page for the two directions, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, Supabase account registration/sign-in by email or username, and a live spot-market ticker for BTC/USDT and ETH/USDT. The ticker reads public Bybit V5 data directly in the visitor's browser; its signal, strategy code, AI-expert, task-counter, and BACKTEST → DEMO → LIVE blocks are illustrative visuals, not connected product operations.
 
-No exchange integration, futures signal delivery, demo or real-account trading, AI expert execution, task orchestration, application profile system, roles, subscriptions, or payment functionality is implemented in this repository.
+The market ticker is a read-only display of public Bybit spot market data. It does not connect to a trading account, submit orders, generate actual trading signals, or provide strategy execution. Its signal, strategy, AI-expert, task-counter, and pipeline elements are demonstrations only. No private exchange integration, futures signal delivery, demo or real-account trading, AI expert execution, task orchestration, application profile system, roles, subscriptions, or payment functionality is implemented in this repository.
 
 ## 7. Hosting and security
 
 GitHub Pages deployment, custom-domain configuration, DNS, and HTTPS are independent states. Do not change hosting or DNS settings without explicit authorization.
+
+The landing-page ticker connects directly to Bybit public endpoints from the visitor's browser: WebSocket `wss://stream.bybit.com/v5/public/spot` and REST `https://api.bybit.com/v5/market/kline`. No API key is required. If a Content-Security-Policy is introduced, its `connect-src` directive must allow both origins (for example: `connect-src 'self' wss://stream.bybit.com https://api.bybit.com;`). No CSP declaration was found in the repository source at the time of this change; response headers supplied outside the repository have not been independently checked. The component pauses its socket and animation when off-screen or when the tab is inactive, and does not connect when reduced motion is requested. Bybit availability remains dependent on the visitor's network and regional access; no proxy or alternative provider is configured.
 
 The browser may contain only the Supabase publishable key. Never expose a secret key, service-role key, database password, or Supabase access token. The username mapping table must remain inaccessible to browser roles. When additional application data is introduced, define grants and Row Level Security policies before exposing tables. Do not use user-editable Auth metadata for authorization decisions.
 
