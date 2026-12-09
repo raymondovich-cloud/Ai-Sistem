@@ -3,82 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
-  <meta name="description" content="AI System — платформа интеллектуальных решений на базе искусственного интеллекта.">
-  <title>AI System</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #101114;
-      color: #f5f5f7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100svh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 28px;
-      background:
-        radial-gradient(ellipse at 50% 35%, rgba(255, 137, 54, .12), transparent 42%),
-        #101114;
-    }
-    main { width: min(100%, 720px); text-align: center; }
-    .brand {
-      margin: 0;
-      font-size: clamp(2.5rem, 9vw, 5.5rem);
-      font-weight: 750;
-      letter-spacing: -.075em;
-    }
-    .brand span { color: #ff963f; }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-top: 30px;
-      padding: 10px 15px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 999px;
-      color: #c9c9ce;
-      font-size: .9rem;
-      background: rgba(255,255,255,.04);
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ff963f;
-      box-shadow: 0 0 12px rgba(255,150,63,.7);
-    }
-    p {
-      max-width: 520px;
-      margin: 22px auto 0;
-      color: #96969f;
-      font-size: clamp(1rem, 2.5vw, 1.15rem);
-      line-height: 1.7;
-    }
-    footer {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      left: 20px;
-      color: #686871;
-      font-size: .8rem;
-      text-align: center;
-    }
-    footer a { color: #a7a7af; text-decoration: none; }
-    footer a:hover { color: #ff963f; }
-  </style>
+  <meta name="description" content="AI-SISTEM — интеллектуальные технологии и инструменты, объединённые в единую среду.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#08090a">
+  <title>AI-SISTEM — Интеллектуальная система</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <script src="/scripts/landing.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1 class="brand">AI<span>.</span>SYSTEM</h1>
-    <div class="status"><span class="dot" aria-hidden="true"></span> Сайт в разработке</div>
-    <p>Платформа интеллектуальных решений, AI-инструментов и автоматизации цифровых процессов.</p>
+  <div class="page-shade" data-menu-backdrop hidden></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AI-SISTEM — главная">
+      <img class="brand-monogram" src="/assets/ai-system-as-mark.svg" alt="" width="34" height="34">
+      <span>AI-SISTEM</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <aside class="menu-panel" id="site-menu" aria-label="Меню сайта" aria-hidden="true" inert>
+    <div class="menu-panel-head">
+      <span>НАВИГАЦИЯ</span>
+      <button class="menu-close" type="button" aria-label="Закрыть меню">×</button>
+    </div>
+    <nav class="menu-links" aria-label="Разделы сайта">
+      <a href="/#product"><span>Продукт</span><span aria-hidden="true">↗</span></a>
+      <a href="/#principles"><span>Принципы</span><span aria-hidden="true">↗</span></a>
+      <a href="/#development"><span>Развитие</span><span aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="menu-panel-bottom">
+      <p>ЭКОСИСТЕМА RAYMONDOVICH</p>
+      <a href="https://raymondovich.ru" target="_blank" rel="noopener noreferrer">Raymondovich.ru <span>↗</span></a>
+      <a href="https://raymondovich.online" target="_blank" rel="noopener noreferrer">Raymondovich.online <span>↗</span></a>
+      <a href="https://t.me/raymondovich_public" target="_blank" rel="noopener noreferrer">Telegram <span>↗</span></a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <section class="hero page-shell" aria-labelledby="hero-title">
+      <p class="eyebrow"><span></span> ИНТЕЛЛЕКТУАЛЬНАЯ ИНФРАСТРУКТУРА</p>
+      <h1 id="hero-title">Интеллект.<br><span>В единой системе.</span></h1>
+      <p class="hero-lead">AI-инструменты, специализированные решения и рабочие процессы — в единой, последовательно развиваемой среде.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#product">Исследовать AI-SISTEM <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="#principles">Принципы системы</a>
+      </div>
+    </section>
+
+    <section class="capability-strip page-shell" aria-label="Направления системы">
+      <span>AI-АГЕНТЫ</span><i></i><span>МОДЕЛИ</span><i></i><span>ИНСТРУМЕНТЫ</span><i></i><span>ПРОЦЕССЫ</span>
+    </section>
+
+    <section class="workspace-section page-shell" id="product" aria-labelledby="workspace-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> КОНЦЕПЦИЯ ПРОДУКТА</p>
+        <h2 id="workspace-title">Одна среда.<br><span>Разные задачи.</span></h2>
+      </div>
+      <div class="workspace-frame" aria-label="Иллюстрация будущей рабочей среды AI-SISTEM">
+        <div class="window-bar">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <span>AI-SISTEM / WORKSPACE CONCEPT</span>
+          <span class="window-status">КОНЦЕПЦИЯ</span>
+        </div>
+        <div class="workspace-body">
+          <aside class="workspace-sidebar">
+            <div class="sidebar-brand"><span class="sidebar-mark">A/S</span><span>AI-SISTEM</span></div>
+            <div class="sidebar-item is-active"><b>⌂</b> Обзор</div>
+            <div class="sidebar-item"><b>◇</b> Агенты</div>
+            <div class="sidebar-item"><b>▤</b> Инструменты</div>
+            <div class="sidebar-item"><b>↗</b> Процессы</div>
+            <div class="sidebar-foot">ЛИЧНОЕ ПРОСТРАНСТВО</div>
+          </aside>
+          <div class="workspace-content">
+            <div class="workspace-topline"><span>Рабочее пространство</span><span class="avatar">A</span></div>
+            <div class="workspace-welcome"><small>AI-SISTEM / OVERVIEW</small><h3>Всё начинается<br>с задачи.</h3><p>Единая точка взаимодействия с интеллектуальными инструментами.</p></div>
+            <div class="workspace-cards">
+              <article><span class="card-icon">◇</span><small>01 / SPECIALIZED</small><b>AI-агенты</b><p>Решения под конкретные задачи</p></article>
+              <article><span class="card-icon">⌘</span><small>02 / CONNECTED</small><b>Инструменты</b><p>Рабочие средства и ресурсы</p></article>
+              <article><span class="card-icon">↗</span><small>03 / ORGANIZED</small><b>Процессы</b><p>Последовательность действий</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="frame-caption">ВИЗУАЛЬНАЯ КОНЦЕПЦИЯ ИНТЕРФЕЙСА · НЕ ДЕЙСТВУЮЩИЙ КАБИНЕТ</p>
+    </section>
+
+    <section class="principles-section" id="principles">
+      <div class="page-shell principles-inner">
+        <div><p class="eyebrow"><span></span> ПОДХОД</p><h2>Не набор сервисов.<br><span>Целостная система.</span></h2></div>
+        <p>Мы проектируем среду, в которой специализированные интеллектуальные решения смогут дополнять друг друга, а инструменты и процессы — работать согласованно.</p>
+      </div>
+    </section>
+
+    <section class="development-section page-shell" id="development">
+      <div><p class="eyebrow"><span></span> СЛЕДУЮЩИЙ ЭТАП</p><h2>Система<br><span>создаётся.</span></h2></div>
+      <div class="development-copy">
+        <p>AI-SISTEM находится в разработке. Мы формируем архитектуру продукта и постепенно готовим основу для будущих возможностей.</p>
+        <span class="development-status"><i></i> ПРОДУКТ В РАЗРАБОТКЕ</span>
+      </div>
+    </section>
   </main>
-  <footer>
-    Часть экосистемы <a href="https://raymondovich.ru">Raymondovich</a>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-main">
+      <a class="brand" href="#top" aria-label="AI-SISTEM — наверх"><img class="brand-monogram" src="/assets/ai-system-as-mark.svg" alt="" width="28" height="28"><span>AI-SISTEM</span></a>
+      <p>Интеллект. В единой системе.</p>
+      <span class="footer-note">ЧАСТЬ ЭКОСИСТЕМЫ RAYMONDOVICH</span>
+    </div>
+    <nav class="page-shell footer-links" aria-label="Сайты экосистемы">
+      <a href="https://ai-sistem.ru">AI-SISTEM.RU</a>
+      <a href="https://ai-sistem.online">AI-SISTEM.ONLINE</a>
+      <a href="https://raymondovich.ru">RAYMONDOVICH.RU</a>
+      <a href="https://raymondovich.online">RAYMONDOVICH.ONLINE</a>
+      <a href="https://lifegame.site">LIFEGAME.SITE</a>
+      <a href="https://t.me/raymondovich_public">TELEGRAM</a>
+    </nav>
   </footer>
 </body>
 </html>
