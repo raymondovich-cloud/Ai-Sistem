@@ -17,7 +17,9 @@ It is not yet a functional AI application.
 | Public landing | Root `index.html` | Implemented |
 | Visual system | `styles/base.css`, monochrome palette | Implemented |
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
-| Navigation drawer | `scripts/landing.js` | Implemented in source |
+| Navigation drawer | `scripts/landing.js` | Implemented in source: authorization/docs links, native FAQ accordion, GitHub repository link |
+| Documentation page | `docs/index.html` | Introductory static page |
+| Authorization page | `auth/index.html` | Status page only; no sign-in or registration |
 | Path-style section convention | Documented in architecture; future pages use directory `index.html` | Established convention; future routes not yet implemented |
 | AI model integration | Not found | Not implemented |
 | Backend/API | Not found | Not implemented |
@@ -32,7 +34,7 @@ It is not yet a functional AI application.
 
 - The workspace shown on the landing is explicitly a visual concept, not a functioning account interface.
 - No AI provider or model execution path is implemented.
-- No authentication, account data, API, database, or payment functionality is implemented.
+- No authentication, account data, API, database, or payment functionality is implemented. `/auth/` is only an explanatory status page.
 - A successful merge does not prove that GitHub Pages deployed or that the public domain serves the new version.
 
 ## 4. Open work
