@@ -1,6 +1,6 @@
 # Experiment 01 — AI.SYSTEM globe
 
-**Status:** Exploring  
+**Status:** Exploring — responsive rendering correction in progress  
 **Preview:** [../index.html](../index.html)  
 **Created:** 2026-12-09
 
@@ -28,7 +28,7 @@ Test a more expressive first-screen direction built around a rotating digital gl
 
 All agents and technology labels are illustrative placeholders for a design exploration. They do not indicate that these agents, providers, integrations, or capabilities are currently implemented or available in AI.SYSTEM.
 
-## Review checklist
+## Rendering correction\n\nThe first review exposed two issues on the target mobile browser: the globe was not reliably visible, and the layout could exceed the viewport. The preview now includes a CSS-rendered fallback globe if canvas initialization fails, stronger globe contrast, and tighter responsive width constraints. Browser verification on the user device is still required.\n\n## Review checklist
 
 - [ ] Review the visual hierarchy and globe scale on desktop.
 - [ ] Review labels and interaction on mobile.
