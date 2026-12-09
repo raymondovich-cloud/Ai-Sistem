@@ -76,7 +76,6 @@ showDirectionFromHash();
     background:"#07080a",
     bullish:"#f4f4f5",
     bearish:"#07080a",
-    glow:"rgba(255,255,255,.5)",
     wave:"rgba(255,255,255,.16)"
   };
 
@@ -85,7 +84,6 @@ showDirectionFromHash();
   const SPEED=58;
   const PERIOD=1000;
   const CODE="if(buy){long()}else{short()} risk<=2%; sl=atr*1.5; tp=sl*2; 0101 ";
-  const WORDS="СИГНАЛЫ  ";
   const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let width=0;
@@ -117,11 +115,11 @@ showDirectionFromHash();
   }
 
   function weights(worldX){
-    const u=((worldX/PERIOD)%3+3)%3;
+    const u=((worldX/PERIOD)%2+2)%2;
     const result=[];
-    for(let j=0;j<3;j++){
+    for(let j=0;j<2;j++){
       let distance=Math.abs(u-(j+.5));
-      distance=Math.min(distance,3-distance);
+      distance=Math.min(distance,2-distance);
       result[j]=1-smooth(.3,.7,distance);
     }
     return result;
@@ -215,19 +213,6 @@ showDirectionFromHash();
         }
       }
 
-      if(blend[2]>.01){
-        const character=charAt(WORDS,cell);
-        if(character!==" "){
-          const wordY=middle+(HEIGHT/2-middle)*.92*blend[2]+Math.sin(time*2.6+cell*.45)*3;
-          ctx.globalAlpha=blend[2];
-          ctx.font="700 18px ui-monospace,Menlo,Consolas,monospace";
-          ctx.shadowColor=COLORS.glow;
-          ctx.shadowBlur=4+12*beam;
-          ctx.fillStyle=gray(225+30*beam);
-          ctx.fillText(character,screenX,wordY);
-          ctx.shadowBlur=0;
-        }
-      }
     }
 
     // A restrained light wave travels along the upper edge of the strip.
