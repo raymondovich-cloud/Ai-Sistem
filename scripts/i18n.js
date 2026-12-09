@@ -133,7 +133,12 @@
   "Вход, регистрация и восстановление пароля в AI-SISTEM.": "Sign-in, registration and password recovery for AI-SISTEM.",
   "Восстановление пароля аккаунта AI-SISTEM.": "Password recovery for an AI-SISTEM account.",
   "Документация и технические сведения о продукте AI-SISTEM.": "Documentation and technical information about the AI-SISTEM product.",
-  "Переключить язык": "Switch language"
+  "Переключить язык": "Switch language",
+  "AI-SISTEM — главная": "AI-SISTEM — home",
+  "Основная навигация": "Main navigation",
+  "Выбрать продуктовое направление": "Choose a product area",
+  "Показать направление: Анализ рынка": "Show area: Market analysis",
+  "Показать направление: Команда экспертов": "Show area: Expert team"
 };
   let language = "ru";
   try {
