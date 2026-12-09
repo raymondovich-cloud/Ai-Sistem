@@ -334,3 +334,91 @@ h2 { margin: 22px 0 0; font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1.05; l
   .globe-core-label { left: 94%; }
   .scroll-cue { left: 16px; }
 }
+
+
+/* Premium direction: graphite, warm ivory, champagne and restrained copper. */
+:root {
+  --bg: #090909;
+  --panel: rgba(22, 21, 19, .76);
+  --line: rgba(214, 190, 151, .15);
+  --muted: #9a9184;
+  --text: #f1eee7;
+  --blue: #c9b99b;
+  --cyan: #d7bd8a;
+  --orange: #c58a55;
+}
+body {
+  background:
+    radial-gradient(ellipse at 79% 38%, rgba(116, 79, 45, .13), transparent 34rem),
+    radial-gradient(ellipse at 12% 78%, rgba(91, 73, 52, .08), transparent 31rem),
+    linear-gradient(115deg, #090909 0%, #0d0c0b 54%, #11100e 100%);
+}
+.ambient--one { background: #9a7045; opacity: .08; }
+.ambient--two { background: #6e5540; opacity: .07; }
+.site-header { border-bottom-color: rgba(211, 190, 157, .13); }
+.brand-mark { border-color: rgba(208, 178, 130, .62); }
+.brand-mark span { background: #d9c39d; box-shadow: 0 0 8px rgba(217, 195, 157, .48); }
+.header-status, .header-link { color: #a59b8c; }
+.status-pulse { background: #c7a777; box-shadow: 0 0 10px rgba(199, 167, 119, .55); }
+.header-link:hover { color: #e2c99e; }
+h1 span, h2 span {
+  background: linear-gradient(105deg, #f1eee7 0%, #d7c19a 48%, #a9845c 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.eyebrow { color: #b0a697; }
+.eyebrow-line { background: #b98a5b; box-shadow: 0 0 8px rgba(185, 138, 91, .55); }
+.hero-description, .section-intro { color: #b0aaa0; }
+.primary-button {
+  border-color: rgba(204, 172, 125, .48);
+  color: #f3eee4;
+  background: linear-gradient(115deg, rgba(129, 91, 53, .28), rgba(44, 37, 29, .22));
+  box-shadow: inset 0 0 20px rgba(205, 174, 128, .035), 0 10px 34px rgba(0, 0, 0, .22);
+}
+.primary-button span { color: #d6b783; }
+.primary-button:hover { border-color: #d6b783; box-shadow: 0 0 28px rgba(189, 145, 88, .14); }
+.note-dot, .label-square { background: #c58a55; box-shadow: 0 0 8px rgba(197, 138, 85, .55); }
+.index-rule { background: linear-gradient(90deg, #b98a5b, transparent); }
+.globe-aura {
+  background: radial-gradient(circle, rgba(150, 112, 69, .16) 0%, rgba(75, 58, 39, .07) 42%, transparent 72%);
+}
+.globe-orbit { border-color: rgba(190, 161, 119, .12); }
+.globe-orbit--two { border-color: rgba(184, 126, 78, .12); }
+.globe-core-label { text-shadow: 0 0 18px rgba(196, 159, 104, .36); }
+.globe-core-label small { color: #b9a98e; }
+.core-pulse { background: #f1dfbb; box-shadow: 0 0 8px 3px rgba(219, 190, 143, .46), 0 0 24px 9px rgba(172, 128, 77, .22); }
+.floating-label { color: #a99c88; }
+.label-line { background: #cbb184; box-shadow: 0 0 8px rgba(203, 177, 132, .42); }
+.node-card {
+  border-color: rgba(204, 177, 137, .2);
+  background: linear-gradient(140deg, rgba(27, 25, 22, .9), rgba(13, 12, 11, .82));
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .42), inset 0 1px rgba(255, 255, 255, .045);
+}
+.node-card-kicker { color: #d0b181; }
+.node-card > span:last-child { color: #aaa195; }
+.system-section, .prototype-footer { border-top-color: rgba(211, 190, 157, .13); }
+.network-panel {
+  border-color: rgba(197, 172, 136, .14);
+  background: linear-gradient(135deg, rgba(27, 25, 22, .72), rgba(14, 13, 12, .68));
+  box-shadow: 0 24px 75px rgba(0, 0, 0, .22), inset 0 1px rgba(255, 255, 255, .025);
+}
+.column-label { color: #a99a84; }
+.network-divider { background: linear-gradient(180deg, transparent, rgba(199, 170, 127, .23), transparent); }
+.node-chip {
+  border-color: rgba(199, 175, 139, .13);
+  background: rgba(10, 10, 9, .5);
+}
+.node-chip:hover, .node-chip.is-active {
+  border-color: rgba(210, 181, 135, .42);
+  background: rgba(111, 81, 48, .16);
+}
+.chip-indicator { background: #d2b582; box-shadow: 0 0 8px rgba(210, 181, 130, .45); }
+.chip-arrow { color: #b19b7b; }
+.technology-tag { border-color: rgba(199, 175, 139, .18); background: rgba(10, 10, 9, .54); color: #e8dfd1; }
+.technology-tag--blue, .technology-tag--violet, .technology-tag--cyan, .technology-tag--orange { border-color: rgba(199, 175, 139, .2); }
+.technology-tag i, .technology-note { color: #9f9588; }
+.prototype-footer { color: #847b70; }
+.node-chip:focus-visible, .primary-button:focus-visible, .header-link:focus-visible, .brand:focus-visible { outline-color: #d7bd8a; }
+@media (prefers-reduced-motion: reduce) {
+  .globe-fallback__sphere { animation: none !important; }
+}
