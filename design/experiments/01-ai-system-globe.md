@@ -30,7 +30,7 @@ All agents and technology labels are illustrative placeholders for a design expl
 
 ## Layout revision — 2026-12-09
 
-The hero is being revised to keep the headline, description, and primary action on the left while showing only the cropped half of a large rotating globe at the right edge. The globe center is intentionally positioned beyond the right edge of its clipped stage; the sphere therefore reads as a partial planetary form rather than a complete centered ball. The hero and the following section have reduced vertical spacing. On narrow screens the composition remains side-by-side, with the globe layered at the right. Browser verification on the target device is still required.
+The hero now uses a full-bleed globe layer beginning immediately below the header. The canvas spans the entire hero instead of living inside a visible rectangular stage, so its transparent edges blend into the page background. The headline, description, and primary action remain above the globe layer and may overlap it. The sphere, network nodes, and their labels share one coordinate system so labels stay attached to the rotating globe. The same layered composition is retained on narrow screens. Browser verification on the target device is still required.
 
 ## Review checklist
 

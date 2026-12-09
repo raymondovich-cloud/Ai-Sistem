@@ -71,7 +71,7 @@
   }
 
   function drawBackground() {
-    const glow = context.createRadialGradient(width * .58, height * .48, 5, width * .58, height * .48, Math.max(width, height) * .58);
+    const glow = context.createRadialGradient(width * .76, height * .48, 5, width * .76, height * .48, Math.max(width, height) * .72);
     glow.addColorStop(0, "rgba(26, 113, 158, .12)");
     glow.addColorStop(.55, "rgba(13, 47, 76, .055)");
     glow.addColorStop(1, "rgba(5, 10, 18, 0)");
@@ -81,7 +81,7 @@
     for (let i = 0; i < 75; i += 1) {
       const x = ((i * 127.1) % 997) / 997 * width;
       const y = ((i * 311.7) % 991) / 991 * height;
-      const alpha = .12 + ((i * 17) % 7) * .035;
+      const alpha = (.12 + ((i * 17) % 7) * .035) * Math.max(.12, Math.min(1, (x / width - .12) * 1.8));
       context.fillStyle = "rgba(170, 215, 244," + alpha + ")";
       context.beginPath();
       context.arc(x, y, i % 9 === 0 ? 1.15 : .55, 0, Math.PI * 2);
@@ -219,8 +219,8 @@
     context.clearRect(0, 0, width, height);
     drawBackground();
 
-    const radius = Math.min(width * .88, height * .72, 500);
-    const cx = width * .99;
+    const radius = Math.min(width * .53, height * .94, 720);
+    const cx = width * .79;
     const cy = height * .5;
     drawSphere(cx, cy, radius);
     drawNodes(cx, cy, radius);
