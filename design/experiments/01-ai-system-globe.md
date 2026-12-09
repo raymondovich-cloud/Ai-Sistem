@@ -1,6 +1,6 @@
 # Experiment 01 — AI.SYSTEM globe
 
-**Status:** Exploring — half-globe hero composition in review  
+**Status:** Exploring — premium graphite and champagne palette in review  
 **Preview:** [../index.html](../index.html)  
 **Created:** 2026-12-09
 
@@ -38,3 +38,8 @@ The hero now uses a full-bleed globe layer beginning immediately below the heade
 - [ ] Review labels and interaction on mobile.
 - [ ] Check contrast, keyboard focus, and reduced-motion behavior in a browser.
 - [ ] Decide whether the globe metaphor and color direction should be retained, revised, or rejected.
+
+
+## Visual direction revision — 2026-12-09
+
+The next iteration moves away from electric blue/cyan toward a near-black graphite environment with warm ivory typography, restrained champagne highlights, and muted copper accents. The globe remains animated, but its surface, atmosphere, grid, nodes, and connecting lines use subdued warm metallic tones rather than a bright blue technology aesthetic. The intended premium character comes from hierarchy, material-like lighting, restraint, spacing, and typography—not excessive glow, gradients, or decorative panels. No external fonts or dependencies are introduced.
