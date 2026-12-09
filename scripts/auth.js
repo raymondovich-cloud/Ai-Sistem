@@ -218,18 +218,26 @@ authForm.addEventListener("submit", async (event) => {
       return;
     }
 
-    const { data, error } = await supabase.functions.invoke("username-sign-in", {
-      body: { username, password },
+    const response = await fetch(SUPABASE_URL + "/functions/v1/username-sign-in", {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ username, password }),
     });
+    const result = await response.json().catch(() => ({}));
 
-    if (error || !data?.session?.access_token || !data?.session?.refresh_token) {
-      setMessage(authStatus, error ? getAuthErrorMessage(error) : "Неверная почта или логин либо пароль.", "error");
+    if (!response.ok || !result?.session?.access_token || !result?.session?.refresh_token) {
+      setMessage(authStatus, response.status === 503
+        ? "Сервис входа по логину временно недоступен. Попробуйте позже."
+        : "Неверная почта или логин либо пароль.", "error");
       return;
     }
 
     const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
-      access_token: data.session.access_token,
-      refresh_token: data.session.refresh_token,
+      access_token: result.session.access_token,
+      refresh_token: result.session.refresh_token,
     });
 
     if (sessionError) {
