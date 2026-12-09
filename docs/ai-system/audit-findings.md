@@ -22,7 +22,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Navigation drawer | `scripts/landing.js` | Implemented in source |
 | Documentation page | `docs/index.html` | Introductory static page |
 | Authentication UI | `auth/index.html`, `auth/recovery/index.html` | Registration, email/username sign-in, dedicated email-only password-reset request page, recovery callback, password visibility and password-rule hints |
-| Supabase client | `scripts/auth.js` | Browser client uses project URL and publishable key |
+| Supabase client | `scripts/supabase-client.js` | Shared browser client uses project URL and publishable key; imported by account and recovery pages |
 | Registration | Supabase Auth `signUp` with username metadata | Implemented in source; live registration not yet tested |
 | Email sign-in | Supabase Auth `signInWithPassword` | Implemented in source; live credentials not tested |
 | Username sign-in | `username-sign-in` Edge Function | Implemented and deployed; live browser flow not yet tested |
