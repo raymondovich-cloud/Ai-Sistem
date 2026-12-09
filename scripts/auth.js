@@ -5,6 +5,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bY3bOq9vLJth_I1HoeH28A_bv6l05YQ
 const AUTH_REDIRECT_URL = "https://ai-sistem.ru/auth/";
 const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,29}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PASSWORD_SYMBOLS = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "+", "-", "=", "[", "]", "{", "}", ";", "'", ":", "\"", "\\", "|", "<", ">", "?", ",", ".", "/", "`", "~"];
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
@@ -24,6 +25,7 @@ const usernameInput = document.querySelector("#username");
 const identityInput = document.querySelector("#email");
 const identityLabel = document.querySelector("[data-identity-label]");
 const passwordInput = document.querySelector("#password");
+const passwordHint = document.querySelector("#password-hint");
 const passwordConfirmField = document.querySelector("#password-confirm-field");
 const passwordConfirmInput = document.querySelector("#password-confirm");
 const forgotPasswordButton = document.querySelector("#forgot-password");
@@ -70,6 +72,8 @@ function setMode(nextMode) {
   identityInput.inputMode = registering ? "email" : "text";
   submitButton.textContent = registering ? "Создать аккаунт" : "Войти";
   passwordInput.autocomplete = registering ? "new-password" : "current-password";
+  passwordInput.minLength = registering ? 8 : 0;
+  passwordHint.hidden = !registering;
   clearMessages();
 }
 
@@ -91,6 +95,15 @@ function showRecovery() {
   signedInPanel.hidden = true;
   recoveryPanel.hidden = false;
   newPasswordInput.focus();
+}
+
+function getPasswordValidationMessage(password) {
+  if (password.length < 8) return "Пароль должен содержать не менее 8 символов.";
+  if (!/[a-z]/.test(password)) return "Добавьте в пароль хотя бы одну строчную латинскую букву.";
+  if (!/[A-Z]/.test(password)) return "Добавьте в пароль хотя бы одну заглавную латинскую букву.";
+  if (!/[0-9]/.test(password)) return "Добавьте в пароль хотя бы одну цифру.";
+  if (!PASSWORD_SYMBOLS.some((symbol) => password.includes(symbol))) return "Добавьте в пароль хотя бы один спецсимвол (например !, @ или #).";
+  return "";
 }
 
 function getAuthErrorMessage(error) {
@@ -162,6 +175,12 @@ authForm.addEventListener("submit", async (event) => {
       if (!EMAIL_PATTERN.test(identity)) {
         setMessage(authStatus, "Введите корректный адрес электронной почты.", "error");
         identityInput.focus();
+        return;
+      }
+      const passwordValidationMessage = getPasswordValidationMessage(password);
+      if (passwordValidationMessage) {
+        setMessage(authStatus, passwordValidationMessage, "error");
+        passwordInput.focus();
         return;
       }
       if (password !== passwordConfirmInput.value) {
@@ -288,8 +307,10 @@ recoveryForm.addEventListener("submit", async (event) => {
   setMessage(recoveryStatus, "");
 
   const password = newPasswordInput.value;
-  if (password.length < 8) {
-    setMessage(recoveryStatus, "Пароль должен содержать не менее 8 символов.", "error");
+  const passwordValidationMessage = getPasswordValidationMessage(password);
+  if (passwordValidationMessage) {
+    setMessage(recoveryStatus, passwordValidationMessage, "error");
+    newPasswordInput.focus();
     return;
   }
 
