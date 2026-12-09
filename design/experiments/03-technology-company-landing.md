@@ -1,7 +1,8 @@
 # Experiment 03 — Compact technology company landing page
 
-**Status:** Monochrome direction inspired by the supplied Orca reference is in design preview
-**Preview:** `/design/`
+**Status:** Approved and transferred to production source
+**Preview archive:** `/design/`  
+**Production:** `/`
 
 ## Goal
 Present AI-SISTEM as a technology company and public product, not as the authenticated product workspace.
@@ -28,4 +29,4 @@ Present AI-SISTEM as a technology company and public product, not as the authent
 - Confirm orange accent intensity and overall visual balance.
 
 ## Decision
-The design preview remains isolated in `design/` and is not production code. The A/S monogram revision is merged to `main` in the design preview; browser/device rendering still requires review.
+The user approved this monochrome direction for production. Its HTML, CSS, menu script, and A/S mark were transferred to the root production structure. The design preview remains available at `/design/` as an archive. The browser/device rendering and Pages deployment still require independent verification.
