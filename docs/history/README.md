@@ -21,3 +21,4 @@
 - [2026-12-09 — два направления AI-SISTEM на публичной главной](2026-12-09-two-product-directions.md).
 - [2026-12-09 — автоматические проверки репозитория](2026-12-09-automated-quality-checks.md).
 - [2026-12-09 — начальная интеграция Supabase Auth](2026-12-09-supabase-authentication.md).\n- [2026-12-09 — вход по логину и управление видимостью пароля](2026-12-09-username-authentication.md).
+- [2026-12-09 — политика паролей и упрощение страницы аккаунта](2026-12-09-password-policy-and-account-page.md).
