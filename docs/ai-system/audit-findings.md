@@ -16,7 +16,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 
 | Area | Verified source state | Assessment |
 |---|---|---|
-| Public landing | Root `index.html`, two product-direction descriptions | Implemented as static presentation |
+| Public landing | Root `index.html`, two product-direction descriptions | Implemented as static presentation |\n| Language support | `scripts/i18n.js`, header controls on public pages | RU/EN client-side localization and browser preference persistence; verify full coverage and browser behavior |
 | Visual system | `styles/base.css`, monochrome palette | Implemented |
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
 | Navigation drawer and product carousel | `scripts/landing.js` | Implemented in source |
