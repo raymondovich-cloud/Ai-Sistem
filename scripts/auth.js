@@ -25,6 +25,7 @@ const usernameInput = document.querySelector("#username");
 const identityInput = document.querySelector("#email");
 const identityLabel = document.querySelector("[data-identity-label]");
 const passwordInput = document.querySelector("#password");
+const passwordHint = document.querySelector("#password-hint");
 const passwordConfirmField = document.querySelector("#password-confirm-field");
 const passwordConfirmInput = document.querySelector("#password-confirm");
 const forgotPasswordButton = document.querySelector("#forgot-password");
@@ -72,6 +73,7 @@ function setMode(nextMode) {
   submitButton.textContent = registering ? "Создать аккаунт" : "Войти";
   passwordInput.autocomplete = registering ? "new-password" : "current-password";
   passwordInput.minLength = registering ? 8 : 0;
+  passwordHint.hidden = !registering;
   clearMessages();
 }
 
