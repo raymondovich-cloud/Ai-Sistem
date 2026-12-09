@@ -1,7 +1,7 @@
 # AI-SISTEM — Architecture
 
 **Document version:** 1.5.0  
-**Status:** Public website with Supabase email and username authentication  
+**Status:** Public website with Supabase authentication and a read-only Bybit spot ticker  
 **Last verified:** 2026-12-10  
 **Repository:** `raymondovich-cloud/Ai-Sistem`
 
