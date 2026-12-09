@@ -28,7 +28,9 @@ The production website is a dependency-free static website published by GitHub P
 
 - `index.html` — public landing page.
 - `styles/base.css` — shared production visual system.
-- `scripts/landing.js` — small interaction layer for the navigation drawer.
+- `scripts/landing.js` — interaction layer for the navigation drawer.
+- `auth/index.html` — public status page; authentication is not implemented.
+- `docs/index.html` — introductory public documentation page.
 - `assets/ai-system-as-mark.svg` — approved A/S brand mark.
 - `design/` — isolated design archive and preview; not the production entry point.
 - `CNAME` — custom-domain file; do not modify without a separate instruction.
@@ -62,7 +64,7 @@ The current site remains static. This routing convention does not provide authen
 
 ## 5. Current capability boundary
 
-The public site currently provides a product landing page and its navigation drawer. It does not contain implemented AI execution, API, database, authentication, user account, or payment functionality.
+The public site currently provides a product landing page, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, and an authorization status page. The authorization status page is informational only; it does not authenticate users. It does not contain implemented AI execution, API, database, authentication, user account, or payment functionality.
 
 ## 6. Hosting and security
 
