@@ -34,7 +34,7 @@ body.menu-open{overflow:hidden}
 .eyebrow>span{width:18px;height:1px;background:#aeb2b8}
 h1,h2,p{overflow-wrap:break-word}
 h1{margin:15px 0 22px;font-size:clamp(14px,4.7vw,52px);line-height:1.02;letter-spacing:-.075em;font-weight:570}.hero h1{white-space:nowrap;padding-inline:12px;max-width:100%}
-h1 span,h2 span{color:#92979e}
+h1 span,h2 span{color:#92979e}.hero h1 span{color:#f4f4f5}
 .hero-lead{max-width:760px;margin:0;color:#a0a4aa;font-size:clamp(16px,2vw,21px);line-height:1.65}
 .hero-actions{width:min(100%,680px);display:flex;justify-content:center;gap:clamp(12px,2vw,22px);margin-top:38px}
 .button{flex:1;min-width:0;min-height:58px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid #f4f4f5;border-radius:12px;background:#f4f4f5;color:#090a0b;text-align:center;font-size:clamp(11px,1.3vw,15px);font-weight:570;line-height:1.35;transition:background .2s,border-color .2s,transform .2s}
