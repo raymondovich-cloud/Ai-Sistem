@@ -162,3 +162,4 @@ Use the smallest relevant skill set for the task:
 - [GitHub Pages and custom domains](agent-skill/github-pages-domain.md)
 - [AI product scope and safety](agent-skill/ai-product-safety.md)
 - [Documentation maintenance](agent-skill/documentation-maintenance.md)
+- [Automated repository checks](agent-skill/automated-checks.md)
