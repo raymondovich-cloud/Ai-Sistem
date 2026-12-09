@@ -373,7 +373,7 @@ def check_i18n() -> bool:
         print(f"Localization check failed: {exc}")
         return False
 
-    match = re.search(r"const ru = (\\{.*?\\});\\s*let language", i18n_source, re.DOTALL)
+    match = re.search(r"const ru = (\{.*?\});\s*let language", i18n_source, re.DOTALL)
     if not match:
         print("Localization check failed: unable to locate the RU dictionary.")
         return False
@@ -395,7 +395,7 @@ def check_i18n() -> bool:
             errors.append(f"{relative_path}: required localization source is missing")
             continue
         source = path.read_text(encoding="utf-8")
-        for value in re.findall(r'"([^"\\n]*[А-Яа-яЁё][^"\\n]*)"', source):
+        for value in re.findall(r'"([^"\n]*[А-Яа-яЁё][^"\n]*)"', source):
             if value.strip() not in normalized_keys:
                 errors.append(f"{relative_path}: missing RU dictionary entry: {value}")
 
@@ -412,7 +412,7 @@ def check_i18n() -> bool:
                 errors.append(f"{path.relative_to(ROOT)}: missing RU dictionary entry: {value}")
 
     landing = ROOT / "index.html"
-    if landing.is_file() and r"\\n" in landing.read_text(encoding="utf-8"):
+    if landing.is_file() and r"\n" in landing.read_text(encoding="utf-8"):
         errors.append("index.html: literal backslash-n sequence found")
     if "Object.fromEntries" in i18n_source:
         errors.append("scripts/i18n.js: automatic reverse dictionary is not allowed")
