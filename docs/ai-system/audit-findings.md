@@ -45,7 +45,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Real-account trading | Described as target capability | Not implemented / availability not established |
 | AI expert bot and task coordination | Described as target capabilities | Not implemented in this repository |
 | Payments/subscriptions | Not found | Not implemented |
-| Automated quality checks | `.github/scripts/check_site.py` and workflow | Implemented; branch workflow result must be inspected |
+| Automated quality checks | `.github/scripts/check_site.py` and workflow | Six quality jobs passed in Actions run #87 (localization coverage and JavaScript syntax included); the final PR-gate job was cancelled when a newer commit superseded the run |
 
 ## 3. Language localization audit
 
