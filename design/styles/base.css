@@ -185,7 +185,7 @@ h2 { margin: 22px 0 0; font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1.05; l
   .primary-button { min-height: 44px; gap: 16px; padding: 0 13px; font-size: 10px; }
   .availability-note { font-size: 8px; }
   .hero-index { margin-top: 30px; font-size: 7px; }
-  .globe-stage { position: absolute; z-index: 1; top: 50%; right: -17%; width: 66%; max-width: none; height: min(88vw, 430px); min-height: 0; margin: 0; transform: translateY(-50%); }
+  .globe-stage { position: absolute; z-index: 1; top: 50%; right: -17%; width: 66%; max-width: none; height: min(88vw, 430px); min-height: 0; margin: 0; transform: translateY(-50%); animation: none; }
   .globe-core-label { left: 76%; top: 48%; }
   .globe-core-label > span:last-of-type { font-size: 9px; }
   .globe-core-label small { font-size: 5px; }
