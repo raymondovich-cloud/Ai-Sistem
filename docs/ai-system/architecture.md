@@ -1,15 +1,18 @@
 # AI-SISTEM — Architecture
 
-**Document version:** 1.1.0  
-**Status:** Approved monochrome public landing published in source; directory-based routes established as the convention  
+**Document version:** 1.2.0  
+**Status:** Public product landing describes two approved product directions; implementation remains a static website  
 **Last verified:** 2026-12-09  
 **Repository:** `raymondovich-cloud/Ai-Sistem`
 
 ## 1. Product identity
 
-AI-SISTEM is a public product within the Raymondovich ecosystem. Its direction is intelligent solutions based on artificial intelligence, AI tools, and automation of digital processes.
+AI-SISTEM is a public product within the Raymondovich ecosystem. Its product direction consists of two distinct areas:
 
-The public landing page presents the product and its direction. It does not imply that planned AI capabilities, user accounts, or a working application are already available.
+1. **Crypto-market analysis and trading system.** The intended scope includes monitoring cryptocurrency price dynamics, analyzing relationships between assets and trading pairs (including USDT- and BTC-quoted pairs), delivering futures signals through Telegram, strategy testing on a demo account, and a real-account trading mode.
+2. **AI-assisted IT product development and management.** The intended scope is a Telegram bot with up to 15 specialized AI experts (for example, programmer, designer, analyst, and product specialist), coordinated task distribution and collaboration. Telegram is the first planned interface; a web interface on ai-sistem.ru is a later stage.
+
+These are product directions and target capabilities, not claims that the services are currently available. The public website does not provide trading, exchange connectivity, AI execution, expert orchestration, or user accounts.
 
 ## 2. Project boundaries
 
@@ -20,13 +23,13 @@ The public landing page presents the product and its direction. It does not impl
 | `Ai-Sistem-Treader` | Separate trading system and research codebase |
 | `Raymondovich.ru` | Entry point to the Raymondovich ecosystem |
 
-Integration between these projects must be explicit, documented, and authorized.
+Integration between these projects must be explicit, documented, and authorized. The public landing may present the trading direction without importing trading-engine code or responsibilities into this repository.
 
 ## 3. Implemented website structure
 
 The production website is a dependency-free static website published by GitHub Pages from `main`.
 
-- `index.html` — public landing page.
+- `index.html` — public landing page presenting the two product directions.
 - `styles/base.css` — shared production visual system.
 - `scripts/landing.js` — interaction layer for the navigation drawer.
 - `auth/index.html` — public status page; authentication is not implemented.
@@ -64,7 +67,9 @@ The current site remains static. This routing convention does not provide authen
 
 ## 5. Current capability boundary
 
-The public site currently provides a product landing page, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, and an authorization status page. The authorization status page is informational only; it does not authenticate users. It does not contain implemented AI execution, API, database, authentication, user account, or payment functionality.
+The public site provides a product landing page for the two directions, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, and an authorization status page. The authorization status page is informational only; it does not authenticate users.
+
+The landing page describes target product capabilities only. No exchange integration, futures signal delivery, demo or real-account trading, AI expert execution, task orchestration, backend/API, database, user accounts, or payment functionality is implemented in this repository.
 
 ## 6. Hosting and security
 
