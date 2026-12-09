@@ -1,14 +1,16 @@
 # AI-SISTEM — Implementation Audit
 
-**Audit version:** 1.4.0  
+**Audit version:** 1.5.0  
 **Last verified:** 2026-12-09  
-**Scope:** Public website source, Supabase Auth client integration, and repository quality workflow on branch `feature/supabase-email-auth`
+**Scope:** Public website source, Supabase Auth integration, username sign-in backend, and repository quality workflow on branch `feature/username-auth-password-visibility`
 
 ## 1. Executive summary
 
-The repository contains a static public website with an approved monochrome design system and two product-direction descriptions. The `/auth/` page now contains an initial browser-side email/password authentication client connected to the dedicated Supabase project `AI-SISTEM.ru`.
+The repository contains a static public website with an approved monochrome design system and two product-direction descriptions. The `/auth/` page uses the dedicated Supabase project `AI-SISTEM.ru` for account registration and authentication.
 
-The authentication implementation includes registration, email confirmation redirect, sign-in, persistent session handling, password reset, and sign-out. Real email delivery and end-to-end account flows have not yet been verified on the public domain.
+New accounts can register with a unique username, email, and password. Existing email/password sign-in remains available; username/password sign-in is handled by a dedicated Supabase Edge Function. Password fields include accessible show/hide controls.
+
+The database mapping and Edge Function are deployed to the AI-SISTEM Supabase project. Live browser sign-in, registration, and email delivery still require end-to-end testing on the public domain.
 
 ## 2. Findings
 
@@ -19,61 +21,65 @@ The authentication implementation includes registration, email confirmation redi
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
 | Navigation drawer | `scripts/landing.js` | Implemented in source |
 | Documentation page | `docs/index.html` | Introductory static page |
-| Authentication UI | `auth/index.html` | Email/password forms and account state |
+| Authentication UI | `auth/index.html` | Registration, email/username sign-in, recovery and password visibility controls |
 | Supabase client | `scripts/auth.js` | Browser client uses project URL and publishable key |
-| Registration | Supabase Auth `signUp` | Implemented in client; email delivery not yet verified |
-| Sign-in | Supabase Auth `signInWithPassword` | Implemented in client; live credentials not tested |
-| Session persistence | Supabase JS Auth client | Configured; browser reload behavior not yet tested |
+| Registration | Supabase Auth `signUp` with username metadata | Implemented in source; live registration not yet tested |
+| Email sign-in | Supabase Auth `signInWithPassword` | Implemented in source; live credentials not tested |
+| Username sign-in | `username-sign-in` Edge Function | Implemented and deployed; live browser flow not yet tested |
+| Username registry | `public.account_usernames`, unique constraint, RLS enabled | Implemented; browser roles have no grants or policies |
+| Username trigger | `private.handle_new_auth_user` on `auth.users` insert | Implemented |
+| Session persistence | Supabase JS Auth client and `setSession` | Configured; username-login reload behavior not yet tested |
 | Password recovery | Supabase Auth reset email and `updateUser` | Implemented in client; email flow not yet tested |
 | Sign-out | Supabase Auth `signOut` | Implemented in client; live session not yet tested |
-| Application profile database | No application tables added | Not implemented |
-| Roles and authorization | No role model or RLS policies added | Not implemented |
-| Private product routes/API | No server-side API or protected route layer | Not implemented |
+| Application profile database | No full profile table | Not implemented; username mapping is not a profile system |
+| Roles and authorization | No role model or product RLS policies | Not implemented |
+| Private product routes/API | No server-side page protection or general private API | Not implemented |
 | Crypto-market analysis | Described on landing page | Product direction; not implemented in this repository |
 | Futures signals via Telegram | Described as target capability | Not implemented / availability not established |
 | Demo-account strategy testing | Described as target capability | Not implemented / availability not established |
 | Real-account trading | Described as target capability | Not implemented / availability not established |
 | AI expert bot and task coordination | Described as target capabilities | Not implemented in this repository |
 | Payments/subscriptions | Not found | Not implemented |
-| Automated quality checks | `.github/scripts/check_site.py` and workflow | Implemented; PR execution must be inspected |
+| Automated quality checks | `.github/scripts/check_site.py` and workflow | Implemented; branch workflow result must be inspected |
 
 ## 3. Supabase project
 
 - Project: `AI-SISTEM.ru`
 - Project reference: `vyrbjbmxtqahtwmnulmu`
 - Region: `eu-west-1` (EU West, Ireland)
-- Project status at creation: `ACTIVE_HEALTHY`
+- Project status: `ACTIVE_HEALTHY`
 - Browser client uses the public project URL and publishable key only.
-
-No database schema or application tables were created as part of this authentication milestone. Supabase Auth manages account identities in its managed Auth schema.
+- Username lookup uses the Edge Function's server-side secret key; no secret is stored in Git or browser code.
 
 ## 4. Required external configuration and open checks
 
-1. Set the Supabase Site URL to `https://ai-sistem.ru`.
-2. Add the exact redirect URL `https://ai-sistem.ru/auth/` to the Auth redirect allow list.
+1. Confirm the Supabase Site URL is `https://ai-sistem.ru`.
+2. Confirm the exact redirect URL `https://ai-sistem.ru/auth/` is in the Auth redirect allow list.
 3. Confirm Email provider is enabled and email confirmation remains enabled.
-4. Configure production SMTP before public registration.
-5. Test registration, email confirmation, sign-in, reload/session persistence, password recovery, and sign-out on the deployed domain.
+4. Configure and verify production SMTP before public registration.
+5. Test new registration, unique username enforcement, email confirmation, email sign-in, username sign-in, reload/session persistence, password recovery, and sign-out on the deployed domain.
 6. Verify GitHub Pages deployment and public browser rendering independently.
+7. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
 
 ## 5. Confirmed limitations
 
-- Authentication is client-side on a static GitHub Pages site. There is no server-side application session layer.
-- A publishable key is public by design; no secret/service-role key may be placed in browser files.
+- Authentication is client-side on a static GitHub Pages site, with username resolution handled by one Supabase Edge Function.
+- A publishable key is public by design; the secret key is confined to the Edge Function environment.
+- The username registry is protected by RLS and has no browser-role grants or policies.
 - Auth user metadata is not an authorization source.
-- No application profile tables, roles, permissions, RLS policies, protected routes, or private API are implemented.
+- Accounts created before username registration was deployed do not automatically have a username mapping and can continue to use email.
+- No full application profile, roles, permissions, protected routes, subscriptions, or product data API are implemented.
 - A successful authentication does not grant authorization to future product data.
-- The trading and AI-development capabilities on the landing page remain target product scope, not functionality provided by this repository.
 - The automated CSS check is not a full CSS parser; the secret scan is pattern-based.
 - Repository source checks do not prove successful email delivery or live authentication.
 
 ## 6. Open work
 
 1. Complete Supabase Auth URL and SMTP configuration.
-2. Run end-to-end account-flow tests on the deployed domain.
-3. Define profile data, roles, authorization rules, and RLS only when the corresponding user-facing functionality is specified.
-4. Independently verify the Pages deployment and public rendering.
-5. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
+2. Run end-to-end registration and authentication tests, including username sign-in, on the deployed domain.
+3. Define a username assignment flow for existing accounts if required.
+4. Define profile data, roles, authorization rules, and RLS only when the corresponding user-facing functionality is specified.
+5. Independently verify the Pages deployment and public rendering.
 
 ## 7. Audit maintenance
 

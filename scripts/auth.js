@@ -3,6 +3,8 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = "https://vyrbjbmxtqahtwmnulmu.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bY3bOq9vLJth_I1HoeH28A_bv6l05YQ";
 const AUTH_REDIRECT_URL = "https://ai-sistem.ru/auth/";
+const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,29}$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
@@ -17,7 +19,10 @@ const modeButtons = [...document.querySelectorAll("[data-auth-mode]")];
 const authForm = document.querySelector("#auth-form");
 const nameField = document.querySelector("#name-field");
 const nameInput = document.querySelector("#full-name");
-const emailInput = document.querySelector("#email");
+const usernameField = document.querySelector("#username-field");
+const usernameInput = document.querySelector("#username");
+const identityInput = document.querySelector("#email");
+const identityLabel = document.querySelector("[data-identity-label]");
 const passwordInput = document.querySelector("#password");
 const passwordConfirmField = document.querySelector("#password-confirm-field");
 const passwordConfirmInput = document.querySelector("#password-confirm");
@@ -52,11 +57,19 @@ function setMode(nextMode) {
     const active = button.dataset.authMode === mode;
     button.setAttribute("aria-pressed", String(active));
   });
-  nameField.hidden = mode !== "register";
-  passwordConfirmField.hidden = mode !== "register";
-  forgotPasswordButton.hidden = mode !== "login";
-  submitButton.textContent = mode === "register" ? "Создать аккаунт" : "Войти";
-  passwordInput.autocomplete = mode === "register" ? "new-password" : "current-password";
+
+  const registering = mode === "register";
+  nameField.hidden = !registering;
+  usernameField.hidden = !registering;
+  passwordConfirmField.hidden = !registering;
+  forgotPasswordButton.hidden = registering;
+  identityLabel.textContent = registering ? "Электронная почта" : "Электронная почта или логин";
+  identityInput.type = registering ? "email" : "text";
+  identityInput.autocomplete = registering ? "email" : "username";
+  identityInput.placeholder = registering ? "name@example.com" : "Почта или логин";
+  identityInput.inputMode = registering ? "email" : "text";
+  submitButton.textContent = registering ? "Создать аккаунт" : "Войти";
+  passwordInput.autocomplete = registering ? "new-password" : "current-password";
   clearMessages();
 }
 
@@ -83,7 +96,12 @@ function showRecovery() {
 function getAuthErrorMessage(error) {
   const message = (error?.message || "").toLowerCase();
 
-  if (message.includes("invalid login credentials")) return "Неверный адрес электронной почты или пароль.";
+  if (message.includes("username_taken") || message.includes("account_usernames_username_key")) {
+    return "Этот логин уже занят. Выберите другой.";
+  }
+  if (message.includes("invalid login credentials") || message.includes("invalid_credentials")) {
+    return "Неверная почта или логин либо пароль.";
+  }
   if (message.includes("user already registered")) return "Аккаунт с таким адресом уже существует. Попробуйте войти.";
   if (message.includes("email not confirmed")) return "Сначала подтвердите адрес электронной почты по ссылке из письма.";
   if (message.includes("password") && (message.includes("least") || message.includes("short"))) return "Пароль не соответствует минимальным требованиям.";
@@ -91,6 +109,26 @@ function getAuthErrorMessage(error) {
   if (message.includes("failed to fetch")) return "Не удалось связаться с сервером. Проверьте подключение к интернету.";
   return "Не удалось выполнить запрос. Проверьте данные и попробуйте ещё раз.";
 }
+
+document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+  const target = document.getElementById(button.dataset.passwordToggle);
+  const eyeOpen = button.querySelector("[data-eye-open]");
+  const eyeClosed = button.querySelector("[data-eye-closed]");
+
+  button.addEventListener("click", () => {
+    const reveal = target.type === "password";
+    target.type = reveal ? "text" : "password";
+    button.setAttribute("aria-label", reveal ? "Скрыть пароль" : "Показать пароль");
+    button.setAttribute("aria-pressed", String(reveal));
+    eyeOpen.hidden = reveal;
+    eyeClosed.hidden = !reveal;
+    target.focus({ preventScroll: true });
+  });
+});
+
+usernameInput.addEventListener("input", () => {
+  usernameInput.value = usernameInput.value.toLowerCase();
+});
 
 modeButtons.forEach((button) => {
   button.addEventListener("click", () => setMode(button.dataset.authMode));
@@ -100,90 +138,149 @@ authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearMessages();
 
-  const email = emailInput.value.trim();
+  const identity = identityInput.value.trim();
   const password = passwordInput.value;
 
-  if (mode === "register") {
-    const fullName = nameInput.value.trim();
-    if (!fullName) {
-      setMessage(authStatus, "Укажите имя.", "error");
-      nameInput.focus();
-      return;
-    }
-    if (password !== passwordConfirmInput.value) {
-      setMessage(authStatus, "Пароли не совпадают.", "error");
-      passwordConfirmInput.focus();
+  submitButton.disabled = true;
+  submitButton.textContent = mode === "register" ? "Создаём аккаунт…" : "Входим…";
+
+  try {
+    if (mode === "register") {
+      const fullName = nameInput.value.trim();
+      const username = usernameInput.value.trim().toLowerCase();
+
+      if (!fullName) {
+        setMessage(authStatus, "Укажите имя.", "error");
+        nameInput.focus();
+        return;
+      }
+      if (!USERNAME_PATTERN.test(username)) {
+        setMessage(authStatus, "Логин должен содержать 3–30 символов: латинские буквы, цифры, точку, дефис или подчёркивание.", "error");
+        usernameInput.focus();
+        return;
+      }
+      if (!EMAIL_PATTERN.test(identity)) {
+        setMessage(authStatus, "Введите корректный адрес электронной почты.", "error");
+        identityInput.focus();
+        return;
+      }
+      if (password !== passwordConfirmInput.value) {
+        setMessage(authStatus, "Пароли не совпадают.", "error");
+        passwordConfirmInput.focus();
+        return;
+      }
+
+      const { data, error } = await supabase.auth.signUp({
+        email: identity,
+        password,
+        options: {
+          data: { full_name: fullName, username },
+          emailRedirectTo: AUTH_REDIRECT_URL,
+        },
+      });
+
+      if (error) {
+        setMessage(authStatus, getAuthErrorMessage(error), "error");
+        return;
+      }
+
+      if (data.session) {
+        showSignedIn(data.session);
+        return;
+      }
+
+      setMessage(authStatus, "Если адрес можно зарегистрировать, на него придёт письмо со ссылкой для подтверждения. Проверьте почту, чтобы завершить регистрацию.", "success");
+      authForm.reset();
       return;
     }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Создаём аккаунт…";
+    if (identity.includes("@")) {
+      if (!EMAIL_PATTERN.test(identity)) {
+        setMessage(authStatus, "Введите корректный адрес электронной почты или логин.", "error");
+        identityInput.focus();
+        return;
+      }
 
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: fullName },
-        emailRedirectTo: AUTH_REDIRECT_URL,
+      const { data, error } = await supabase.auth.signInWithPassword({ email: identity, password });
+      if (error) {
+        setMessage(authStatus, getAuthErrorMessage(error), "error");
+        return;
+      }
+
+      showSignedIn(data.session);
+      return;
+    }
+
+    const username = identity.toLowerCase();
+    if (!USERNAME_PATTERN.test(username)) {
+      setMessage(authStatus, "Введите корректную почту или логин (3–30 символов).", "error");
+      identityInput.focus();
+      return;
+    }
+
+    const response = await fetch(SUPABASE_URL + "/functions/v1/username-sign-in", {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json",
       },
+      body: JSON.stringify({ username, password }),
+    });
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || !result?.session?.access_token || !result?.session?.refresh_token) {
+      setMessage(authStatus, response.status === 503
+        ? "Сервис входа по логину временно недоступен. Попробуйте позже."
+        : "Неверная почта или логин либо пароль.", "error");
+      return;
+    }
+
+    const { data: sessionData, error: sessionError } = await supabase.auth.setSession({
+      access_token: result.session.access_token,
+      refresh_token: result.session.refresh_token,
     });
 
+    if (sessionError) {
+      setMessage(authStatus, getAuthErrorMessage(sessionError), "error");
+      return;
+    }
+
+    showSignedIn(sessionData.session);
+  } catch {
+    setMessage(authStatus, "Не удалось связаться с сервером. Проверьте подключение и попробуйте ещё раз.", "error");
+  } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Создать аккаунт";
+    submitButton.textContent = mode === "register" ? "Создать аккаунт" : "Войти";
+  }
+});
+
+forgotPasswordButton.addEventListener("click", async () => {
+  clearMessages();
+  const email = identityInput.value.trim();
+
+  if (!EMAIL_PATTERN.test(email)) {
+    setMessage(authStatus, "Для восстановления пароля введите адрес электронной почты.", "error");
+    identityInput.focus();
+    return;
+  }
+
+  forgotPasswordButton.disabled = true;
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: AUTH_REDIRECT_URL,
+    });
 
     if (error) {
       setMessage(authStatus, getAuthErrorMessage(error), "error");
       return;
     }
 
-    if (data.session) {
-      showSignedIn(data.session);
-      return;
-    }
-
-    setMessage(authStatus, "Если адрес можно зарегистрировать, на него придёт письмо со ссылкой для подтверждения. Проверьте почту, чтобы завершить регистрацию.", "success");
-    authForm.reset();
-    return;
+    setMessage(authStatus, "Если аккаунт с таким адресом существует, на почту придёт письмо для сброса пароля.", "success");
+  } catch {
+    setMessage(authStatus, "Не удалось связаться с сервером. Попробуйте ещё раз.", "error");
+  } finally {
+    forgotPasswordButton.disabled = false;
   }
-
-  submitButton.disabled = true;
-  submitButton.textContent = "Входим…";
-
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-
-  submitButton.disabled = false;
-  submitButton.textContent = "Войти";
-
-  if (error) {
-    setMessage(authStatus, getAuthErrorMessage(error), "error");
-    return;
-  }
-
-  showSignedIn(data.session);
-});
-
-forgotPasswordButton.addEventListener("click", async () => {
-  clearMessages();
-  const email = emailInput.value.trim();
-
-  if (!email) {
-    setMessage(authStatus, "Сначала укажите адрес электронной почты.", "error");
-    emailInput.focus();
-    return;
-  }
-
-  forgotPasswordButton.disabled = true;
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: AUTH_REDIRECT_URL,
-  });
-  forgotPasswordButton.disabled = false;
-
-  if (error) {
-    setMessage(authStatus, getAuthErrorMessage(error), "error");
-    return;
-  }
-
-  setMessage(authStatus, "Если аккаунт с таким адресом существует, на почту придёт письмо для сброса пароля.", "success");
 });
 
 recoveryForm.addEventListener("submit", async (event) => {
@@ -198,36 +295,44 @@ recoveryForm.addEventListener("submit", async (event) => {
 
   const recoverySubmit = recoveryForm.querySelector('button[type="submit"]');
   recoverySubmit.disabled = true;
-  const { error } = await supabase.auth.updateUser({ password });
-  recoverySubmit.disabled = false;
+  try {
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) {
+      setMessage(recoveryStatus, getAuthErrorMessage(error), "error");
+      return;
+    }
 
-  if (error) {
-    setMessage(recoveryStatus, getAuthErrorMessage(error), "error");
-    return;
+    isRecoveryFlow = false;
+    recoveryForm.reset();
+    setMessage(recoveryStatus, "Пароль обновлён. Теперь вы можете пользоваться аккаунтом.", "success");
+    const { data } = await supabase.auth.getSession();
+    if (data.session) showSignedIn(data.session);
+  } catch {
+    setMessage(recoveryStatus, "Не удалось связаться с сервером. Попробуйте ещё раз.", "error");
+  } finally {
+    recoverySubmit.disabled = false;
   }
-
-  isRecoveryFlow = false;
-  recoveryForm.reset();
-  setMessage(recoveryStatus, "Пароль обновлён. Теперь вы можете пользоваться аккаунтом.", "success");
-  const { data } = await supabase.auth.getSession();
-  if (data.session) showSignedIn(data.session);
 });
 
 signOutButton.addEventListener("click", async () => {
   signOutButton.disabled = true;
-  const { error } = await supabase.auth.signOut();
-  signOutButton.disabled = false;
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setMessage(authStatus, getAuthErrorMessage(error), "error");
+      showAuth();
+      return;
+    }
 
-  if (error) {
-    setMessage(authStatus, getAuthErrorMessage(error), "error");
     showAuth();
-    return;
+    setMode("login");
+    authForm.reset();
+    setMessage(authStatus, "Вы вышли из аккаунта.", "success");
+  } catch {
+    setMessage(authStatus, "Не удалось связаться с сервером. Попробуйте ещё раз.", "error");
+  } finally {
+    signOutButton.disabled = false;
   }
-
-  showAuth();
-  setMode("login");
-  authForm.reset();
-  setMessage(authStatus, "Вы вышли из аккаунта.", "success");
 });
 
 supabase.auth.onAuthStateChange((event, session) => {

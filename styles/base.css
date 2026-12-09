@@ -196,3 +196,14 @@ h1 span,h2 span{color:#92979e}
 .auth-footer{min-height:58px;padding:0 max(24px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid var(--line-soft);color:#696e75;font-size:8px;font-weight:650;letter-spacing:.13em}
 @media(max-width:680px){.auth-main{width:calc(100% - 40px);padding-top:56px}.auth-card{padding:19px}.auth-intro{font-size:13px}.auth-footer{padding-inline:20px}}
 @media(max-width:420px){.auth-main{width:calc(100% - 32px)}.auth-card{padding:16px}.auth-tab{font-size:11px}}
+
+/* Username registration and password visibility controls */
+.auth-field>label{font-weight:550}
+.auth-field-hint{margin-top:-2px;color:#777d84;font-size:10px;line-height:1.55}
+.auth-password-control{position:relative;display:block;width:100%}
+.auth-password-control input{padding-right:52px}
+.auth-password-toggle{position:absolute;top:0;right:5px;width:40px;height:48px;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:transparent;color:#858b93;cursor:pointer;transition:color .18s,background .18s}
+.auth-password-toggle:hover{color:#f4f4f5;background:rgba(255,255,255,.045)}
+.auth-password-toggle:focus-visible{outline:2px solid #d5d8dc;outline-offset:-3px}
+.auth-password-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.auth-password-toggle svg[hidden]{display:none}
