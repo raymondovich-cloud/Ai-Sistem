@@ -33,7 +33,7 @@ body.menu-open{overflow:hidden}
 .eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;color:#969ba2;font-size:9px;font-weight:700;letter-spacing:.18em}
 .eyebrow>span{width:18px;height:1px;background:#aeb2b8}
 h1,h2,p{overflow-wrap:break-word}
-h1{margin:30px 0 22px;font-size:clamp(2.4rem,5.1vw,4.8rem);line-height:1.02;letter-spacing:-.075em;font-weight:570}
+h1{margin:30px 0 22px;font-size:clamp(14px,4.7vw,52px);line-height:1.02;letter-spacing:-.075em;font-weight:570}.hero h1{white-space:nowrap}
 h1 span,h2 span{color:#92979e}
 .hero-lead{max-width:760px;margin:0;color:#a0a4aa;font-size:clamp(16px,2vw,21px);line-height:1.65}
 .hero-actions{display:flex;justify-content:center;gap:16px;margin-top:38px}
