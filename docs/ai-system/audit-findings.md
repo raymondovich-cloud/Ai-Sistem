@@ -2,7 +2,7 @@
 
 **Audit version:** 1.5.0  
 **Last verified:** 2026-12-09  
-**Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, and repository quality workflow.
+**Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow.
 
 ## 1. Executive summary
 
@@ -21,7 +21,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
 | Navigation drawer | `scripts/landing.js` | Implemented in source |
 | Documentation page | `docs/index.html` | Introductory static page |
-| Authentication UI | `auth/index.html`, `auth/recovery/index.html` | Registration, email/username sign-in, dedicated email-only password-reset request page, recovery callback, password visibility and password-rule hints |
+| Authentication UI | `auth/index.html`, `auth/recovery/index.html` | Registration, email/username sign-in, dedicated email-only password-reset request page, explicit recovery callback screen with password confirmation, password visibility and password-rule hints |
 | Supabase client | `scripts/supabase-client.js` | Shared browser client uses project URL and publishable key; imported by account and recovery pages |
 | Registration | Supabase Auth `signUp` with username metadata | Implemented in source; live registration not yet tested |
 | Email sign-in | Supabase Auth `signInWithPassword` | Implemented in source; live credentials not tested |
@@ -30,7 +30,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Username trigger | `private.handle_new_auth_user` on `auth.users` insert | Implemented |
 | Session persistence | Supabase JS Auth client and `setSession` | Configured; username-login reload behavior not yet tested |
 | Password policy | `scripts/auth.js` and `auth/index.html` | Client validation for signup and recovery; Supabase server-side policy still requires dashboard configuration and verification |
-| Password recovery | `auth/recovery/index.html`, `scripts/password-recovery.js`, `scripts/auth.js` | Dedicated email-only request page and password-update callback implemented; live end-to-end reset remains to be tested |
+| Password recovery | `auth/recovery/index.html`, `scripts/password-recovery.js`, `scripts/auth.js` | Dedicated email-only request page and password-update callback with matching-password confirmation implemented; live end-to-end reset remains to be tested |
 | Sign-out | Supabase Auth `signOut` | Implemented in client; live session not yet tested |
 | Application profile database | No full profile table | Not implemented; username mapping is not a profile system |
 | Roles and authorization | No role model or product RLS policies | Not implemented |
