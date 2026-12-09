@@ -50,6 +50,7 @@ AI System — публичный продукт экосистемы Raymondovic
 | [Agent contract](docs/agent.md) | Процесс разработки и правила работы агентов |
 | [Architecture](docs/ai-system/architecture.md) | Назначение, границы и текущая архитектура продукта |
 | [Audit findings](docs/ai-system/audit-findings.md) | Проверенное состояние реализации, ограничения и открытые вопросы |
+| [Shared project boundaries](docs/ecosystem/project-boundaries.md) | Единые роли и границы трёх связанных репозиториев |
 | [Documentation history](docs/history/README.md) | История значимых изменений |
 | [Documentation maintenance skill](docs/agent-skill/documentation-maintenance.md) | Правила обновления README и документации |
 | [All agent skills](docs/agent.md#11-skill-index) | Список рабочих скиллов |
