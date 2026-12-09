@@ -1,20 +1,8 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { supabase, SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, AUTH_REDIRECT_URL } from "./supabase-client.js";
 
-const SUPABASE_URL = "https://vyrbjbmxtqahtwmnulmu.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bY3bOq9vLJth_I1HoeH28A_bv6l05YQ";
-const AUTH_REDIRECT_URL = "https://ai-sistem.ru/auth/";
 const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,29}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_SYMBOLS = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "+", "-", "=", "[", "]", "{", "}", ";", "'", ":", "\"", "\\", "|", "<", ">", "?", ",", ".", "/", "`", "~"];
-
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: {
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: true,
-    flowType: "implicit",
-  },
-});
 
 const modeButtons = [...document.querySelectorAll("[data-auth-mode]")];
 const authForm = document.querySelector("#auth-form");
@@ -273,33 +261,8 @@ authForm.addEventListener("submit", async (event) => {
   }
 });
 
-forgotPasswordButton.addEventListener("click", async () => {
-  clearMessages();
-  const email = identityInput.value.trim();
-
-  if (!EMAIL_PATTERN.test(email)) {
-    setMessage(authStatus, "Для восстановления пароля введите адрес электронной почты.", "error");
-    identityInput.focus();
-    return;
-  }
-
-  forgotPasswordButton.disabled = true;
-  try {
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: AUTH_REDIRECT_URL,
-    });
-
-    if (error) {
-      setMessage(authStatus, getAuthErrorMessage(error), "error");
-      return;
-    }
-
-    setMessage(authStatus, "Если аккаунт с таким адресом существует, на почту придёт письмо для сброса пароля.", "success");
-  } catch {
-    setMessage(authStatus, "Не удалось связаться с сервером. Попробуйте ещё раз.", "error");
-  } finally {
-    forgotPasswordButton.disabled = false;
-  }
+forgotPasswordButton.addEventListener("click", () => {
+  window.location.assign("/auth/recovery/");
 });
 
 recoveryForm.addEventListener("submit", async (event) => {

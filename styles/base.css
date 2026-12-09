@@ -177,7 +177,7 @@ h1 span,h2 span{color:#92979e}
 .auth-submit{width:100%;min-height:50px;margin-top:4px;border:1px solid #f4f4f5;border-radius:9px;background:#f4f4f5;color:#090a0b;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:background .2s,transform .2s}
 .auth-submit:hover{background:#dfe1e4;transform:translateY(-1px)}
 .auth-submit:disabled,.auth-link-button:disabled{opacity:.55;cursor:wait;transform:none}
-.auth-link-button{justify-self:center;padding:4px 8px;border:0;background:transparent;color:#aeb3ba;font:inherit;font-size:11px;cursor:pointer}
+.auth-link-button{justify-self:center;padding:4px 8px;border:0;background:transparent;color:#aeb3ba;font:inherit;font-size:11px;cursor:pointer;text-decoration:none}
 .auth-link-button:hover{color:#fff}
 .auth-status{min-height:0;margin:0;color:#aeb4bb;font-size:12px;line-height:1.6;text-align:center}
 .auth-status:empty{display:none}

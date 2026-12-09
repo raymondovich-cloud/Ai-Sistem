@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Восстановление пароля аккаунта AI-SISTEM.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#08090a">
+  <title>Восстановление пароля — AI-SISTEM</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <script type="module" src="/scripts/password-recovery.js"></script>
+</head>
+<body class="menu-page">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AI-SISTEM — главная">
+      <img class="brand-monogram" src="/assets/ai-system-as-mark.svg" alt="" width="34" height="34">
+      <span>AI-SISTEM</span>
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <p class="menu-page-kicker">AI-SISTEM / ACCOUNT RECOVERY</p>
+    <h1>Восстановление пароля<span>.</span></h1>
+    <p class="auth-intro">Укажите адрес электронной почты, связанный с вашим аккаунтом. Мы отправим на него ссылку для создания нового пароля.</p>
+
+    <section class="auth-card" aria-label="Запрос восстановления пароля">
+      <form class="auth-form" id="recovery-request-form">
+        <label class="auth-field" for="recovery-email">
+          <span>Электронная почта</span>
+          <input id="recovery-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.com" required>
+        </label>
+        <button class="auth-submit" id="recovery-request-submit" type="submit">Отправить ссылку</button>
+        <p class="auth-status" id="recovery-request-status" role="status" aria-live="polite"></p>
+        <a class="auth-link-button" href="/auth/">Вернуться ко входу</a>
+      </form>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <span>AI-SISTEM</span>
+    <span>SECURE ACCOUNT ACCESS</span>
+  </footer>
+</body>
+</html>

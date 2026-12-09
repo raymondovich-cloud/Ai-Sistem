@@ -14,7 +14,7 @@ The `/auth/` page uses Supabase Auth from the browser through a pinned `@supabas
 - Email confirmation redirect to `https://ai-sistem.ru/auth/`.
 - Sign-in with either email + password or username + password.
 - Persistent browser session and automatic token refresh through the Supabase client.
-- Password reset by email and password update after the recovery link is opened.
+- Password reset starts on the separate `/auth/recovery/` page, where an email address is required; the email link returns to `/auth/` for the new-password form.
 - Sign-out.
 - Show/hide controls for password, password confirmation, and recovery password fields.
 - New registration and password recovery require at least 8 characters, including at least one lowercase Latin letter, one uppercase Latin letter, one digit, and one supported special character.
@@ -51,7 +51,7 @@ The Edge Function reads the default `SUPABASE_SECRET_KEYS` and `SUPABASE_PUBLISH
 
 ## Supabase client configuration
 
-The browser client configuration is in `scripts/auth.js`. It uses the project's public URL and publishable key. A publishable key is intended for public clients; it is not a secret. Never put a secret key, legacy service-role key, database password, or Supabase access token in website files.
+The shared browser client configuration is in `scripts/supabase-client.js`; both `scripts/auth.js` and `scripts/password-recovery.js` import the same client, project URL, publishable key, and recovery redirect. The publishable key is intended for public clients; it is not a secret. Never put a secret key, legacy service-role key, database password, or Supabase access token in website files.
 
 ## Password strength policy
 
@@ -94,5 +94,6 @@ The browser validator accepts Supabase's documented special-character set. Supab
 - [ ] Sign-in works with both email and username.
 - [ ] Session survives a page reload.
 - [ ] Password visibility controls work by mouse and keyboard.
-- [ ] Password reset email returns to the recovery flow and password update succeeds.
+- [ ] The `/auth/recovery/` page requires a valid email address before sending a reset request.
+- [ ] Password reset email returns to `/auth/`, and password update succeeds.
 - [ ] Sign-out clears the local session.
