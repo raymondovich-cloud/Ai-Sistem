@@ -219,9 +219,9 @@
     context.clearRect(0, 0, width, height);
     drawBackground();
 
-    const radius = Math.min(width * .405, height * .405, 275);
-    const cx = width * .54;
-    const cy = height * .49;
+    const radius = Math.min(width * .88, height * .72, 500);
+    const cx = width * .99;
+    const cy = height * .5;
     drawSphere(cx, cy, radius);
     drawNodes(cx, cy, radius);
 
