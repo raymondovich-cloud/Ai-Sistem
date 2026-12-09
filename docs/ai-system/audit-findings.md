@@ -55,7 +55,7 @@ The localization mechanism was revised after a source-level functional audit.
 - Original text is retained per DOM text node; supported attributes are retained per element and attribute name.
 - Dynamic text-node and attribute mutations are captured before translation, allowing the interface to return to the original Russian value when the language changes back.
 - English translations were added for the previously missing authentication validation/error/status messages, page descriptions, and accessible navigation labels.
-- `index.html` literal `\\n` sequences were replaced with actual line breaks.
+- Literal escaped-newline sequences in `index.html` were replaced with actual line breaks.
 
 **Verification boundary:** these findings are based on source inspection. The repository workflow does not execute a real browser. RU→EN→RU, EN→RU→EN, persistence after reload, Safari/Chrome rendering, and live Supabase authentication scenarios remain unverified until browser testing is run.
 
