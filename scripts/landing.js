@@ -76,7 +76,6 @@ showDirectionFromHash();
     background:"#07080a",
     bullish:"#f4f4f5",
     bearish:"#07080a",
-    line:"#bfc3ca",
     glow:"rgba(255,255,255,.5)",
     wave:"rgba(255,255,255,.16)"
   };
@@ -139,6 +138,11 @@ showDirectionFromHash();
 
   function draw(offset,time){
     ctx.clearRect(0,0,width,HEIGHT);
+    const background=ctx.createLinearGradient(0,0,0,HEIGHT);
+    background.addColorStop(0,"#0a0b0e");
+    background.addColorStop(1,COLORS.background);
+    ctx.fillStyle=background;
+    ctx.fillRect(0,0,width,HEIGHT);
     ctx.textAlign="center";
     ctx.textBaseline="middle";
 
@@ -177,9 +181,10 @@ showDirectionFromHash();
 
       if(blend[0]>.01){
         ctx.globalAlpha=blend[0];
-        const luminance=bullish?215+40*beam:105+120*beam;
-        ctx.strokeStyle=gray(luminance);
-        ctx.fillStyle=gray(luminance);
+        const luminance=105+120*beam;
+        const candleColor=bullish?COLORS.bullish:gray(luminance);
+        ctx.strokeStyle=candleColor;
+        ctx.fillStyle=candleColor;
         ctx.lineWidth=1.5;
         ctx.beginPath();
         ctx.moveTo(screenX,yForPrice(high));
