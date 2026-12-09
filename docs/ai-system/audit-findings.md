@@ -2,7 +2,7 @@
 
 **Audit version:** 1.5.0  
 **Last verified:** 2026-12-09  
-**Scope:** Public website source, Supabase Auth integration, username sign-in backend, and repository quality workflow on branch `feature/username-auth-password-visibility`
+**Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, and repository quality workflow on branch `feature/password-policy-remove-auth-back-link`
 
 ## 1. Executive summary
 
@@ -21,7 +21,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
 | Navigation drawer | `scripts/landing.js` | Implemented in source |
 | Documentation page | `docs/index.html` | Introductory static page |
-| Authentication UI | `auth/index.html` | Registration, email/username sign-in, recovery and password visibility controls |
+| Authentication UI | `auth/index.html` | Registration, email/username sign-in, recovery, password visibility and password-rule hints; return-to-home link removed |
 | Supabase client | `scripts/auth.js` | Browser client uses project URL and publishable key |
 | Registration | Supabase Auth `signUp` with username metadata | Implemented in source; live registration not yet tested |
 | Email sign-in | Supabase Auth `signInWithPassword` | Implemented in source; live credentials not tested |
@@ -29,7 +29,8 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Username registry | `public.account_usernames`, unique constraint, RLS enabled | Implemented; browser roles have no grants or policies |
 | Username trigger | `private.handle_new_auth_user` on `auth.users` insert | Implemented |
 | Session persistence | Supabase JS Auth client and `setSession` | Configured; username-login reload behavior not yet tested |
-| Password recovery | Supabase Auth reset email and `updateUser` | Implemented in client; email flow not yet tested |
+| Password policy | `scripts/auth.js` and `auth/index.html` | Client validation for signup and recovery; Supabase server-side policy still requires dashboard configuration and verification |
+| Password recovery | Supabase Auth reset email and `updateUser` | Implemented in client; email flow not yet tested; new password follows client-side complexity rules |
 | Sign-out | Supabase Auth `signOut` | Implemented in client; live session not yet tested |
 | Application profile database | No full profile table | Not implemented; username mapping is not a profile system |
 | Roles and authorization | No role model or product RLS policies | Not implemented |
@@ -57,9 +58,10 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 2. Confirm the exact redirect URL `https://ai-sistem.ru/auth/` is in the Auth redirect allow list.
 3. Confirm Email provider is enabled and email confirmation remains enabled.
 4. Configure and verify production SMTP before public registration.
-5. Test new registration, unique username enforcement, email confirmation, email sign-in, username sign-in, reload/session persistence, password recovery, and sign-out on the deployed domain.
-6. Verify GitHub Pages deployment and public browser rendering independently.
-7. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
+5. Set Supabase Auth minimum password length to 8 and required characters to lowercase, uppercase, numbers, and symbols; verify server-side rejection of non-compliant passwords.
+6. Test new registration, unique username enforcement, email confirmation, email sign-in, username sign-in, reload/session persistence, password recovery, and sign-out on the deployed domain.
+7. Verify GitHub Pages deployment and public browser rendering independently.
+8. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
 
 ## 5. Confirmed limitations
 
