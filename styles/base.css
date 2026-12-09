@@ -125,17 +125,6 @@ h1 span,h2 span{color:#92979e}.hero h1 span{color:#f4f4f5}
 .menu-ecosystem{display:inline-flex;align-items:center;gap:6px;margin:9px 0 0 34px;color:#858a91;font-size:11px;line-height:1.5;transition:color .2s}
 .menu-ecosystem:hover{color:#e5e7ea}
 .menu-ecosystem span{font-size:12px}
-.menu-telegram-card{position:relative;isolation:isolate;min-height:188px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 22px;padding:22px 20px;overflow:hidden;border:1px solid rgba(255,255,255,.07);border-radius:18px;background:radial-gradient(ellipse at 100% 100%,rgba(255,90,0,.13),transparent 58%),linear-gradient(145deg,#191a1c,#111213)}
-.menu-telegram-copy{position:relative;z-index:1;max-width:290px}
-.menu-telegram-kicker{margin:0 0 12px;color:#92979e;font-size:8px;font-weight:700;letter-spacing:.14em}
-.menu-telegram-card h2{margin:0 0 8px;color:#f1f2f3;font-size:19px;line-height:1.2;font-weight:570;letter-spacing:-.035em}
-.menu-telegram-card p:not(.menu-telegram-kicker){max-width:260px;margin:0;color:#969ba2;font-size:12px;line-height:1.6}
-.menu-telegram-button{min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;padding:0 17px;border-radius:999px;background:#ff5a0a;color:#101010;font-size:11px;font-weight:700;transition:background .2s,transform .2s}
-.menu-telegram-button:hover{background:#ff762f;transform:translateY(-1px)}
-.menu-telegram-button span{font-size:14px}
-.menu-telegram-mark{position:absolute;right:13px;bottom:9px;z-index:0;width:74px;height:74px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:linear-gradient(145deg,#303236,#151618);color:#c6c9ce;box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.menu-telegram-mark svg{width:37px;height:37px;transform:translate(-1px,1px)}
-
 .menu-page{min-height:100vh;display:flex;flex-direction:column}
 .menu-page-main{width:min(calc(100% - 48px),760px);margin:0 auto;padding:clamp(72px,12vh,130px) 0;flex:1}
 .menu-page-kicker{margin:0 0 18px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.16em}
