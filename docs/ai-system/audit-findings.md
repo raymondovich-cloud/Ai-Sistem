@@ -1,14 +1,14 @@
 # AI-SISTEM — Implementation Audit
 
-**Audit version:** 1.3.0  
+**Audit version:** 1.4.0  
 **Last verified:** 2026-12-09  
-**Scope:** Public website source and repository quality workflow on branch `main`
+**Scope:** Public website source, Supabase Auth client integration, and repository quality workflow on branch `feature/supabase-email-auth`
 
 ## 1. Executive summary
 
-The repository contains a dependency-free static public website with an approved monochrome design system. The landing page presents two product directions: crypto-market analysis and trading, and AI-assisted development and management of IT products.
+The repository contains a static public website with an approved monochrome design system and two product-direction descriptions. The `/auth/` page now contains an initial browser-side email/password authentication client connected to the dedicated Supabase project `AI-SISTEM.ru`.
 
-A GitHub Actions quality workflow has been added. It defines five independent repository checks and a sixth pull-request gate. The workflow implementation is committed to the repository; successful execution has not yet been confirmed.
+The authentication implementation includes registration, email confirmation redirect, sign-in, persistent session handling, password reset, and sign-out. Real email delivery and end-to-end account flows have not yet been verified on the public domain.
 
 ## 2. Findings
 
@@ -17,50 +17,64 @@ A GitHub Actions quality workflow has been added. It defines five independent re
 | Public landing | Root `index.html`, two product-direction descriptions | Implemented as static presentation |
 | Visual system | `styles/base.css`, monochrome palette | Implemented |
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
-| Navigation drawer | `scripts/landing.js` | Implemented in source: authorization/docs links, native FAQ accordion, GitHub repository link |
+| Navigation drawer | `scripts/landing.js` | Implemented in source |
 | Documentation page | `docs/index.html` | Introductory static page |
-| Authorization page | `auth/index.html` | Status page only; no sign-in or registration |
+| Authentication UI | `auth/index.html` | Email/password forms and account state |
+| Supabase client | `scripts/auth.js` | Browser client uses project URL and publishable key |
+| Registration | Supabase Auth `signUp` | Implemented in client; email delivery not yet verified |
+| Sign-in | Supabase Auth `signInWithPassword` | Implemented in client; live credentials not tested |
+| Session persistence | Supabase JS Auth client | Configured; browser reload behavior not yet tested |
+| Password recovery | Supabase Auth reset email and `updateUser` | Implemented in client; email flow not yet tested |
+| Sign-out | Supabase Auth `signOut` | Implemented in client; live session not yet tested |
+| Application profile database | No application tables added | Not implemented |
+| Roles and authorization | No role model or RLS policies added | Not implemented |
+| Private product routes/API | No server-side API or protected route layer | Not implemented |
 | Crypto-market analysis | Described on landing page | Product direction; not implemented in this repository |
 | Futures signals via Telegram | Described as target capability | Not implemented / availability not established |
 | Demo-account strategy testing | Described as target capability | Not implemented / availability not established |
 | Real-account trading | Described as target capability | Not implemented / availability not established |
-| AI expert bot (up to 15 roles) | Described as target capability | Not implemented in this repository |
-| Expert task coordination | Described as target capability | Not implemented in this repository |
-| Web interface for development bot | Described as later product stage | Planned; not implemented |
-| Backend/API | Not found | Not implemented |
-| Database | Not found | Not implemented |
-| Authentication/user accounts | Not found | Not implemented |
+| AI expert bot and task coordination | Described as target capabilities | Not implemented in this repository |
 | Payments/subscriptions | Not found | Not implemented |
-| HTML structure check | `.github/scripts/check_site.py html` | Implemented; workflow execution pending |
-| Internal links/assets check | `.github/scripts/check_site.py links` | Implemented; workflow execution pending |
-| CSS syntax-balance check | `.github/scripts/check_site.py css` | Implemented; not a full CSS parser; workflow execution pending |
-| Required structure check | `.github/scripts/check_site.py structure` | Implemented; workflow execution pending |
-| Basic secret scan | `.github/scripts/check_site.py secrets` | Implemented; pattern-based only; workflow execution pending |
-| Pull request gate | `pull-request-gate` job in quality workflow | Implemented; depends on all five checks and targets `main`; workflow execution pending |
-| Branch protection | Repository rules/settings | Not changed; checks are not configured as mandatory merge requirements |
-| GitHub Pages deployment | Not verified by this source audit | Must be checked independently |
-| Custom domain | Root `CNAME` retained | DNS/HTTPS not checked in this task |
+| Automated quality checks | `.github/scripts/check_site.py` and workflow | Implemented; PR execution must be inspected |
 
-## 3. Confirmed limitations
+## 3. Supabase project
 
-- The public website is a static product presentation, not a working application.
-- The trading and AI-development capabilities on the landing page are target product scope, not functionality provided by this repository.
-- No exchange integration, order execution, Telegram signal delivery, AI provider/model execution, expert orchestration, or task management is implemented in this repository.
-- No authentication, account data, API, database, or payment functionality is implemented. `/auth/` is only an explanatory status page.
-- The automated CSS check validates balanced delimiters, comments, and strings; it is not a full standards-compliant CSS validator.
-- The secret scan uses known patterns and is not a guarantee of complete secret detection.
-- The workflow does not test external link availability, browser rendering, or GitHub Pages deployment.
-- A successful merge or quality workflow does not prove that GitHub Pages deployed or that the public domain serves the new version.
+- Project: `AI-SISTEM.ru`
+- Project reference: `vyrbjbmxtqahtwmnulmu`
+- Region: `eu-west-1` (EU West, Ireland)
+- Project status at creation: `ACTIVE_HEALTHY`
+- Browser client uses the public project URL and publishable key only.
 
-## 4. Open work
+No database schema or application tables were created as part of this authentication milestone. Supabase Auth manages account identities in its managed Auth schema.
 
-1. Confirm the first GitHub Actions run and review any reported failures.
-2. Decide separately whether the five quality checks should be made required checks through repository branch protection/rulesets.
-3. Define implementation scope and project ownership for each product direction before adding functional code.
-4. Define integration contracts between the public website and any separately maintained product systems.
-5. Define authentication and application architecture before implementing private user areas.
-6. Independently verify the Pages deployment and public rendering after merge.
+## 4. Required external configuration and open checks
 
-## 5. Audit maintenance
+1. Set the Supabase Site URL to `https://ai-sistem.ru`.
+2. Add the exact redirect URL `https://ai-sistem.ru/auth/` to the Auth redirect allow list.
+3. Confirm Email provider is enabled and email confirmation remains enabled.
+4. Configure production SMTP before public registration.
+5. Test registration, email confirmation, sign-in, reload/session persistence, password recovery, and sign-out on the deployed domain.
+6. Verify GitHub Pages deployment and public browser rendering independently.
+
+## 5. Confirmed limitations
+
+- Authentication is client-side on a static GitHub Pages site. There is no server-side application session layer.
+- A publishable key is public by design; no secret/service-role key may be placed in browser files.
+- Auth user metadata is not an authorization source.
+- No application profile tables, roles, permissions, RLS policies, protected routes, or private API are implemented.
+- A successful authentication does not grant authorization to future product data.
+- The trading and AI-development capabilities on the landing page remain target product scope, not functionality provided by this repository.
+- The automated CSS check is not a full CSS parser; the secret scan is pattern-based.
+- Repository source checks do not prove successful email delivery or live authentication.
+
+## 6. Open work
+
+1. Complete Supabase Auth URL and SMTP configuration.
+2. Run end-to-end account-flow tests on the deployed domain.
+3. Define profile data, roles, authorization rules, and RLS only when the corresponding user-facing functionality is specified.
+4. Independently verify the Pages deployment and public rendering.
+5. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
+
+## 7. Audit maintenance
 
 Update this file when implementation, architecture, security boundaries, or deployment evidence materially changes. Keep historical details in `docs/history/`.
