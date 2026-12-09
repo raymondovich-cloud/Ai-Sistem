@@ -62,8 +62,23 @@ jobs:
       - name: Scan tracked text files for common credential patterns
         run: python3 .github/scripts/check_site.py secrets
 
+
+  localization:
+    name: 6. Localization coverage and JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate RU/EN dictionary coverage
+        run: python3 .github/scripts/check_site.py i18n
+      - name: Check JavaScript syntax
+        run: |
+          for file in scripts/i18n.js scripts/auth.js scripts/password-recovery.js scripts/landing.js; do
+            node --check "$file"
+          done
+
   pull-request-gate:
-    name: 6. Pull request gate
+    name: 7. Pull request gate
     if: github.event_name == 'pull_request'
     needs:
       - html
@@ -71,6 +86,7 @@ jobs:
       - css
       - structure
       - secrets
+      - localization
     runs-on: ubuntu-latest
     steps:
       - name: Confirm target branch
@@ -80,4 +96,4 @@ jobs:
         run: |
           test "$EVENT_NAME" = "pull_request"
           test "$BASE_REF" = "main"
-          echo "All five quality checks passed for a pull request targeting main."
+          echo "All six quality checks passed for a pull request targeting main."

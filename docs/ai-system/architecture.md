@@ -1,6 +1,6 @@
 # AI-SISTEM — Architecture
 
-**Document version:** 1.5.0  
+**Document version:** 1.6.0  
 **Status:** Public website with Supabase authentication and a read-only Bybit spot ticker  
 **Last verified:** 2026-12-10  
 **Repository:** `raymondovich-cloud/Ai-Sistem`
@@ -125,3 +125,8 @@ When implementation materially changes:
 3. Update the root README status.
 4. Add a dated history entry for significant milestones.
 5. Verify claims against the actual repository and available checks.
+
+
+## Language support
+
+The static website supports Russian (`ru`, default) and English (`en`). A language toggle is included in the header of the landing, authentication, password-recovery, and documentation pages. The selection is stored in browser `localStorage` under `ai-sistem-language` and applied without a page reload. The dependency-free `scripts/i18n.js` uses Russian source strings as canonical values and keeps each text node's and supported attribute's original value separately. It does not construct an automatic reverse dictionary. A `MutationObserver` captures interface-script updates to text nodes and the supported attributes (`aria-label`, `placeholder`, `title`, and meta `content`) before translating them. This covers dynamic auth messages, mode-dependent labels/placeholders, password visibility labels, and the landing menu label. Metadata descriptions and page titles are included in the dictionary. This is a client-side presentation preference and does not change account data, URLs, or server-side behavior. Russian remains the source and fallback language for strings not yet translated. Browser-level interaction and cross-browser behavior still require explicit testing.
