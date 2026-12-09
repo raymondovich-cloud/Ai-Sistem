@@ -31,7 +31,7 @@
     <section class="menu-faq" aria-labelledby="menu-faq-title"><h2 id="menu-faq-title">FAQ</h2>
       <details class="faq-item"><summary>Что такое AI-SISTEM?</summary><p>AI-SISTEM развивает два направления: инструменты анализа криптовалютного рынка и систему AI-экспертов для разработки и управления IT-продуктами.</p></details>
       <details class="faq-item"><summary>Можно ли уже пользоваться продуктами?</summary><p>Описанные на главной возможности отражают направления развития продукта. Рабочий доступ к ним пока не предоставляется через этот сайт.</p></details>
-      <details class="faq-item"><summary>Как будет работать система AI-экспертов?</summary><p>Планируется Telegram-бот с командой до 15 специализированных AI-экспертов и координацией задач между ними. Веб-интерфейс станет следующим этапом.</p></details>
+      <details class="faq-item"><summary>Как будет работать система AI-экспертов?</summary><p>Планируется Telegram-бот с командой до 15 специализированных AI-экспертов и координацией задач между ними. Веб-интерфейс станет следующим этапом развития.</p></details>
       <details class="faq-item"><summary>Где посмотреть техническую информацию?</summary><p>Откройте раздел документации. По мере развития проекта там будут публиковаться проверенные сведения об архитектуре и возможностях.</p></details>
     </section>
     <div class="menu-community">
@@ -65,44 +65,51 @@
         <p class="directions-intro">Каждое направление решает свой класс задач и развивается как самостоятельный инструмент в рамках AI-SISTEM.</p>
       </div>
 
-      <div class="direction-grid">
-        <article class="direction-card" id="trading">
-          <div class="direction-card-top">
-            <span class="direction-index">01 / MARKET INTELLIGENCE</span>
-            <span class="direction-status"><i></i> В РАЗРАБОТКЕ</span>
-          </div>
-          <div class="direction-card-content">
-            <p class="direction-kicker">ТОРГОВАЯ СИСТЕМА</p>
-            <h3>Анализ рынка.<br><span>Торговые решения.</span></h3>
-            <p class="direction-description">Система для наблюдения за криптовалютным рынком, анализа динамики активов и подготовки торговых сигналов по фьючерсам.</p>
-            <ul>
-              <li>Анализ движения цен и рыночной динамики криптовалют.</li>
-              <li>Сопоставление активов и взаимосвязей между торговыми парами, включая котировки к USDT и BTC.</li>
-              <li>Формирование и отправка торговых сигналов через Telegram.</li>
-              <li>Тестирование стратегий на демо-счёте и режим торговли на реальном счёте предусмотрены как целевые возможности системы.</li>
-            </ul>
-          </div>
-          <p class="direction-footnote">Торговые функции и подключение к биржам пока недоступны через этот сайт.</p>
-        </article>
+      <div class="direction-carousel" data-direction-carousel aria-label="Карусель продуктовых направлений">
+        <div class="direction-track" data-direction-track>
+          <article class="direction-card" id="trading" aria-label="Направление 1 из 2">
+            <div class="direction-card-top">
+              <span class="direction-index">01 / MARKET INTELLIGENCE</span>
+              <span class="direction-status"><i></i> В РАЗРАБОТКЕ</span>
+            </div>
+            <div class="direction-card-content">
+              <p class="direction-kicker">ТОРГОВАЯ СИСТЕМА</p>
+              <h3>Анализ рынка.<br><span>Торговые решения.</span></h3>
+              <p class="direction-description">Система для наблюдения за криптовалютным рынком, анализа динамики активов и подготовки торговых сигналов по фьючерсам.</p>
+              <ul>
+                <li>Анализ движения цен и рыночной динамики криптовалют.</li>
+                <li>Сопоставление активов и взаимосвязей между торговыми парами, включая котировки к USDT и BTC.</li>
+                <li>Формирование и отправка торговых сигналов через Telegram.</li>
+                <li>Тестирование стратегий на демо-счёте и режим торговли на реальном счёте предусмотрены как целевые возможности системы.</li>
+              </ul>
+            </div>
+            <p class="direction-footnote">Торговые функции и подключение к биржам пока недоступны через этот сайт.</p>
+          </article>
 
-        <article class="direction-card" id="development">
-          <div class="direction-card-top">
-            <span class="direction-index">02 / PRODUCT DEVELOPMENT</span>
-            <span class="direction-status"><i></i> В РАЗРАБОТКЕ</span>
-          </div>
-          <div class="direction-card-content">
-            <p class="direction-kicker">AI ДЛЯ РАЗРАБОТКИ</p>
-            <h3>Команда экспертов.<br><span>Единый процесс.</span></h3>
-            <p class="direction-description">Telegram-бот для организации разработки и управления IT-продуктом с помощью команды специализированных AI-экспертов.</p>
-            <ul>
-              <li>Подключение до 15 экспертов в одном рабочем пространстве.</li>
-              <li>Специализации под разные роли: программист, дизайнер, аналитик, продуктовый эксперт и другие.</li>
-              <li>Распределение задач между экспертами и координация их совместной работы.</li>
-              <li>Работа через Telegram на первом этапе; веб-интерфейс на AI-SISTEM.ru — следующий этап развития.</li>
-            </ul>
-          </div>
-          <p class="direction-footnote">Концепция предполагает взаимодействие нескольких AI-ролей в рамках единого рабочего процесса.</p>
-        </article>
+          <article class="direction-card" id="development" aria-label="Направление 2 из 2">
+            <div class="direction-card-top">
+              <span class="direction-index">02 / PRODUCT DEVELOPMENT</span>
+              <span class="direction-status"><i></i> В РАЗРАБОТКЕ</span>
+            </div>
+            <div class="direction-card-content">
+              <p class="direction-kicker">AI ДЛЯ РАЗРАБОТКИ</p>
+              <h3>Команда экспертов.<br><span>Единый процесс.</span></h3>
+              <p class="direction-description">Telegram-бот для организации разработки и управления IT-продуктом с помощью команды специализированных AI-экспертов.</p>
+              <ul>
+                <li>Подключение до 15 экспертов в одном рабочем пространстве.</li>
+                <li>Специализации под разные роли: программист, дизайнер, аналитик, продуктовый эксперт и другие.</li>
+                <li>Распределение задач между экспертами и координация их совместной работы.</li>
+                <li>Работа через Telegram на первом этапе; веб-интерфейс на AI-SISTEM.ru — следующий этап развития.</li>
+              </ul>
+            </div>
+            <p class="direction-footnote">Концепция предполагает взаимодействие нескольких AI-ролей в рамках единого рабочего процесса.</p>
+          </article>
+        </div>
+        <div class="direction-pagination" data-direction-pagination role="group" aria-label="Выбрать продуктовое направление">
+          <button class="direction-dot is-active" type="button" data-direction-index="0" aria-label="Показать направление: Анализ рынка" aria-pressed="true"></button>
+          <button class="direction-dot" type="button" data-direction-index="1" aria-label="Показать направление: Команда экспертов" aria-pressed="false"></button>
+        </div>
+        <p class="direction-swipe-hint">ПЕРЕЛИСТНИТЕ, ЧТОБЫ УЗНАТЬ О ДРУГОМ НАПРАВЛЕНИИ</p>
       </div>
     </section>
 
