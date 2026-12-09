@@ -97,10 +97,10 @@ h1 span,h2 span{color:#92979e}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Navigation drawer */
-.menu-primary{padding:18px 0 16px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
-.menu-action{min-height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;background:#121415;color:#e5e7ea;font-size:15px;font-weight:560;transition:background .2s,border-color .2s}
-.menu-action:hover{background:#1a1c1e;border-color:rgba(255,255,255,.28)}
-.menu-action-arrow{color:#858a91;font-size:16px}
+.menu-primary{padding:16px 0 16px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.menu-action{min-height:42px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:7px;background:transparent;color:#dfe1e4;font-size:13px;font-weight:540;transition:background .2s,border-color .2s}
+.menu-action:hover{background:#17191b;border-color:rgba(255,255,255,.28)}
+.menu-action-arrow{color:#858a91;font-size:14px}
 .menu-faq{padding:20px 0 16px;border-bottom:1px solid var(--line)}
 .menu-faq h2{margin:0 0 8px;color:#777d84;font-size:10px;font-weight:700;letter-spacing:.15em}
 .faq-item{border-bottom:1px solid var(--line-soft)}
@@ -110,10 +110,14 @@ h1 span,h2 span{color:#92979e}
 .faq-item summary::after{content:"+";flex:none;color:#858a91;font-size:18px;font-weight:300}
 .faq-item[open] summary::after{content:"−"}
 .faq-item p{margin:0;padding:0 24px 15px 0;color:#969ba2;font-size:12px;line-height:1.65}
-.menu-github{min-height:58px;margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:12px;color:#dfe1e4;font-size:13px;font-weight:560}
+.menu-community{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.menu-github{min-height:34px;display:flex;align-items:center;gap:12px;color:#dfe1e4;font-size:13px;font-weight:560}
 .menu-github svg{width:22px;height:22px;flex:none;color:#e7e9ec}
 .menu-github .menu-action-arrow{margin-left:auto}
 .menu-github:hover{color:#fff}
+.menu-ecosystem{display:inline-flex;align-items:center;gap:6px;margin:9px 0 0 34px;color:#858a91;font-size:11px;line-height:1.5;transition:color .2s}
+.menu-ecosystem:hover{color:#e5e7ea}
+.menu-ecosystem span{font-size:12px}
 .menu-page{min-height:100vh;display:flex;flex-direction:column}
 .menu-page-main{width:min(calc(100% - 48px),760px);margin:0 auto;padding:clamp(72px,12vh,130px) 0;flex:1}
 .menu-page-kicker{margin:0 0 18px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.16em}
