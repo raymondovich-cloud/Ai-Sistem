@@ -36,6 +36,6 @@ The `design/` directory is the isolated workspace for visual design. The approve
 
 ## Current exploration
 
-**Experiment 01 — AI.SYSTEM globe** is in **Exploring** status. It tests a rotating digital globe as a visual metaphor for AI.SYSTEM, with conceptual agent nodes and clearly separated examples of external models/tools.
+**Experiment 01 — AI.SYSTEM globe** is in **Exploring** status. The current direction places the headline and primary action on the left and a large, rotating, intentionally cropped half-globe on the right. Conceptual agent nodes remain visually distinct from examples of external models/tools.
 
 This is a design prototype only. Its labels are illustrative and do not claim that the represented agents or integrations are implemented.
