@@ -2,7 +2,7 @@
 
 **Document version:** 1.5.0  
 **Status:** Public website with Supabase email and username authentication  
-**Last verified:** 2026-12-09  
+**Last verified:** 2026-12-10  
 **Repository:** `raymondovich-cloud/Ai-Sistem`
 
 ## 1. Product identity
@@ -12,7 +12,7 @@ AI-SISTEM is a public product within the Raymondovich ecosystem. Its product dir
 1. **Crypto-market analysis and trading system.** The intended scope includes monitoring cryptocurrency price dynamics, analyzing relationships between assets and trading pairs (including USDT- and BTC-quoted pairs), delivering futures signals through Telegram, strategy testing on a demo account, and a real-account trading mode.
 2. **AI-assisted IT product development and management.** The intended scope is a Telegram bot with up to 15 specialized AI experts (for example, programmer, designer, analyst, and product specialist), coordinated task distribution and collaboration. Telegram is the first planned interface; a web interface on ai-sistem.ru is a later stage.
 
-These are product directions and target capabilities, not claims that the services are currently available. The public website does not provide trading, exchange connectivity, AI execution, expert orchestration, or trading functionality.
+These are product directions and target capabilities, not claims that the services are currently available. The public website does not provide trading-account connectivity, order execution, AI execution, or expert orchestration.
 
 ## 2. Project boundaries
 
