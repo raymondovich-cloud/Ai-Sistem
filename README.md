@@ -53,7 +53,7 @@ AI-SISTEM — единый продукт с двумя самостоятель
 
 ## Последнее обновление
 
-**2026-12-09 · Обновление позиционирования главной страницы**
+**2026-12-10 · Лента публичных рыночных данных Bybit**
 
 - Главный экран формулирует AI-SISTEM как один продукт с двумя самостоятельными направлениями.
 - Зафиксирован выбор: исследовать рынок и совершать сделки, создавать IT-продукты и управлять ими — по отдельности или вместе.
@@ -65,6 +65,7 @@ AI-SISTEM — единый продукт с двумя самостоятель
 
 - [Agent contract](docs/agent.md)
 - [Architecture and routes](docs/ai-system/architecture.md)
+- [Live market ticker](docs/ai-system/live-market-strip.md)
 - [Authentication setup](docs/ai-system/authentication.md)
 - [Implementation audit](docs/ai-system/audit-findings.md)
 - [Project boundaries](docs/ecosystem/project-boundaries.md)
