@@ -72,9 +72,9 @@
 
   function drawBackground() {
     const glow = context.createRadialGradient(width * .76, height * .48, 5, width * .76, height * .48, Math.max(width, height) * .72);
-    glow.addColorStop(0, "rgba(26, 113, 158, .12)");
-    glow.addColorStop(.55, "rgba(13, 47, 76, .055)");
-    glow.addColorStop(1, "rgba(5, 10, 18, 0)");
+    glow.addColorStop(0, "rgba(133, 99, 60, .12)");
+    glow.addColorStop(.55, "rgba(54, 43, 31, .06)");
+    glow.addColorStop(1, "rgba(9, 9, 8, 0)");
     context.fillStyle = glow;
     context.fillRect(0, 0, width, height);
 
@@ -82,7 +82,7 @@
       const x = ((i * 127.1) % 997) / 997 * width;
       const y = ((i * 311.7) % 991) / 991 * height;
       const alpha = (.12 + ((i * 17) % 7) * .035) * Math.max(.12, Math.min(1, (x / width - .12) * 1.8));
-      context.fillStyle = "rgba(170, 215, 244," + alpha + ")";
+      context.fillStyle = "rgba(211, 190, 157," + alpha + ")";
       context.beginPath();
       context.arc(x, y, i % 9 === 0 ? 1.15 : .55, 0, Math.PI * 2);
       context.fill();
@@ -91,19 +91,19 @@
 
   function drawSphere(cx, cy, radius) {
     const atmosphere = context.createRadialGradient(cx, cy, radius * .76, cx, cy, radius * 1.22);
-    atmosphere.addColorStop(0, "rgba(67, 192, 230, .015)");
-    atmosphere.addColorStop(.72, "rgba(68, 190, 235, .09)");
-    atmosphere.addColorStop(1, "rgba(68, 190, 235, 0)");
+    atmosphere.addColorStop(0, "rgba(190, 150, 95, .012)");
+    atmosphere.addColorStop(.72, "rgba(190, 150, 95, .075)");
+    atmosphere.addColorStop(1, "rgba(190, 150, 95, 0)");
     context.fillStyle = atmosphere;
     context.beginPath();
     context.arc(cx, cy, radius * 1.22, 0, Math.PI * 2);
     context.fill();
 
     const sphere = context.createRadialGradient(cx - radius * .32, cy - radius * .4, radius * .04, cx + radius * .16, cy + radius * .12, radius * 1.18);
-    sphere.addColorStop(0, "#286d8f");
-    sphere.addColorStop(.38, "#164763");
-    sphere.addColorStop(.78, "#0b263c");
-    sphere.addColorStop(1, "#061321");
+    sphere.addColorStop(0, "#5b4935");
+    sphere.addColorStop(.38, "#30271e");
+    sphere.addColorStop(.78, "#171512");
+    sphere.addColorStop(1, "#0b0a09");
     context.fillStyle = sphere;
     context.beginPath();
     context.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -115,14 +115,14 @@
     context.clip();
 
     const light = context.createLinearGradient(cx - radius, cy - radius, cx + radius, cy + radius);
-    light.addColorStop(0, "rgba(107, 221, 255, .2)");
-    light.addColorStop(.5, "rgba(29, 112, 153, .025)");
+    light.addColorStop(0, "rgba(224, 197, 151, .14)");
+    light.addColorStop(.5, "rgba(145, 112, 72, .025)");
     light.addColorStop(1, "rgba(0, 0, 0, .3)");
     context.fillStyle = light;
     context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
     context.lineWidth = .75;
-    context.strokeStyle = "rgba(144, 225, 250, .27)";
+    context.strokeStyle = "rgba(204, 179, 139, .18)";
     for (let latitude = -60; latitude <= 60; latitude += 30) {
       const y = cy - Math.sin(radians(latitude)) * radius;
       const rx = Math.cos(radians(latitude)) * radius;
@@ -145,17 +145,17 @@
     }
 
     const shade = context.createLinearGradient(cx - radius, cy, cx + radius, cy);
-    shade.addColorStop(0, "rgba(1, 8, 17, .02)");
-    shade.addColorStop(.65, "rgba(2, 8, 17, .12)");
-    shade.addColorStop(1, "rgba(1, 5, 12, .48)");
+    shade.addColorStop(0, "rgba(4, 4, 4, .02)");
+    shade.addColorStop(.65, "rgba(4, 4, 4, .14)");
+    shade.addColorStop(1, "rgba(3, 3, 3, .56)");
     context.fillStyle = shade;
     context.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
     context.restore();
 
-    context.strokeStyle = "rgba(129, 224, 255, .78)";
+    context.strokeStyle = "rgba(204, 174, 125, .42)";
     context.lineWidth = 1;
     context.shadowBlur = 25;
-    context.shadowColor = "rgba(70, 193, 231, .82)";
+    context.shadowColor = "rgba(174, 128, 77, .46)";
     context.beginPath();
     context.arc(cx, cy, radius, 0, Math.PI * 2);
     context.stroke();
@@ -177,7 +177,7 @@
         .sort((a, b) => a.distance - b.distance)
         .slice(0, 2);
       nearest.forEach(({ other }) => {
-        context.strokeStyle = "rgba(93, 204, 225, .16)";
+        context.strokeStyle = "rgba(197, 166, 120, .15)";
         context.beginPath();
         context.moveTo(node.point.x, node.point.y);
         context.lineTo(other.point.x, other.point.y);
@@ -190,7 +190,7 @@
       const selected = node.id === activeId;
       const near = pointer && Math.hypot(pointer.x - x, pointer.y - y) < 22;
       const size = (node.kind === "agent" ? 3.2 : 2.5) * (.75 + Math.max(0, z) * .35);
-      const color = node.kind === "agent" ? "#65e8dc" : node.kind === "tool" ? "#ffad72" : "#91a9ff";
+      const color = node.kind === "agent" ? "#d8c29a" : node.kind === "tool" ? "#c58a55" : "#b7a58d";
 
       context.globalAlpha = clamp(.35 + z * .7, .18, 1);
       context.fillStyle = color;
@@ -205,7 +205,7 @@
         const label = node.name;
         context.font = (selected ? "600 10px" : "500 9px") + ' ui-sans-serif, system-ui, sans-serif';
         context.textAlign = x > cx ? "left" : "right";
-        context.fillStyle = selected ? "#f2fbff" : "rgba(186, 212, 230, .8)";
+        context.fillStyle = selected ? "#f1eee7" : "rgba(211, 197, 174, .78)";
         context.fillText(label, x + (x > cx ? 9 : -9), y - 8);
       }
       context.globalAlpha = 1;
@@ -227,7 +227,7 @@
 
     const selected = projected.find(node => node.id === activeId);
     if (selected && selected.point.z > .05) {
-      context.strokeStyle = "rgba(255, 166, 104, .8)";
+      context.strokeStyle = "rgba(205, 160, 102, .78)";
       context.lineWidth = 1;
       context.beginPath();
       context.arc(selected.point.x, selected.point.y, 8 + Math.sin(frame * .06) * 1.5, 0, Math.PI * 2);
