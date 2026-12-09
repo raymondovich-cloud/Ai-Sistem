@@ -4,15 +4,6 @@ const USERNAME_PATTERN = /^[a-z0-9][a-z0-9._-]{2,29}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_SYMBOLS = ["!", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "+", "-", "=", "[", "]", "{", "}", ";", "'", ":", "\"", "\\", "|", "<", ">", "?", ",", ".", "/", "`", "~"];
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: {
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: true,
-    flowType: "implicit",
-  },
-});
-
 const modeButtons = [...document.querySelectorAll("[data-auth-mode]")];
 const authForm = document.querySelector("#auth-form");
 const nameField = document.querySelector("#name-field");
