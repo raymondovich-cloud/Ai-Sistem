@@ -138,7 +138,12 @@
   "Основная навигация": "Main navigation",
   "Выбрать продуктовое направление": "Choose a product area",
   "Показать направление: Анализ рынка": "Show area: Market analysis",
-  "Показать направление: Команда экспертов": "Show area: Expert team"
+  "Показать направление: Команда экспертов": "Show area: Expert team",
+  "Бегущая строка с котировками BTC и ETH и демонстрационными блоками стратегии": "Ticker with BTC and ETH quotes and strategy demonstration blocks",
+  "Живые спотовые котировки BTC/USDT и ETH/USDT от Bybit, сигнал, пример кода, демонстрационные AI-эксперты, счётчик задач и этапы стратегии.": "Live BTC/USDT and ETH/USDT spot quotes from Bybit, signal, code example, AI expert demonstrations, task counter and strategy stages.",
+  "Карусель продуктовых направлений": "Product areas carousel",
+  "Направление 1 из 2": "Area 1 of 2",
+  "Направление 2 из 2": "Area 2 of 2"
 };
   let language = "ru";
   try {
