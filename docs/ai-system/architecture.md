@@ -1,7 +1,7 @@
 # AI-SISTEM — Architecture
 
-**Document version:** 1.3.0  
-**Status:** Public website with initial Supabase email/password authentication  
+**Document version:** 1.4.0  
+**Status:** Public website with Supabase email and username authentication  
 **Last verified:** 2026-12-09  
 **Repository:** `raymondovich-cloud/Ai-Sistem`
 
@@ -32,8 +32,11 @@ The production website is a static website published by GitHub Pages from `main`
 - `index.html` — public landing page presenting the two product directions.
 - `styles/base.css` — shared production visual system, including account UI styles.
 - `scripts/landing.js` — interaction layer for the navigation drawer.
-- `scripts/auth.js` — browser-side Supabase Auth flows.
-- `auth/index.html` — email/password registration, sign-in, password recovery, and account session state.
+- `scripts/auth.js` — browser-side Supabase Auth flows and username sign-in request.
+- `auth/index.html` — registration, email/username sign-in, password recovery, password visibility controls, and account session state.
+- `supabase/migrations/` — versioned database schema changes.
+- `supabase/functions/username-sign-in/index.ts` — server-side username-to-Auth sign-in flow.
+- `supabase/config.toml` — Edge Function JWT verification configuration.
 - `docs/index.html` — introductory public documentation page.
 - `assets/ai-system-as-mark.svg` — approved A/S brand mark.
 - `design/` — isolated design archive and preview; not the production entry point.
@@ -65,32 +68,47 @@ GitHub Pages serves an `index.html` inside a directory at that directory's URL. 
 
 ## 5. Authentication architecture
 
-The initial account system is implemented through Supabase Auth in the browser:
+The dedicated Supabase project is `AI-SISTEM.ru`, reference `vyrbjbmxtqahtwmnulmu`, region `eu-west-1`.
 
-- Email/password registration with full name stored in Auth user metadata.
-- Email confirmation redirect to `/auth/`.
-- Email/password sign-in.
-- Persistent browser session and automatic token refresh through the Supabase client.
-- Password reset request and recovery password update.
-- Sign-out.
+### Registration and identity
 
-The dedicated Supabase project is `AI-SISTEM.ru`, reference `vyrbjbmxtqahtwmnulmu`, region `eu-west-1`. The client uses its public project URL and publishable key. No secret/service-role key is present in website code.
+- Supabase Auth owns email identity and password credentials.
+- New registration requires full name, unique username, email, and password.
+- The database trigger reads the submitted username from signup metadata and creates a canonical mapping in `public.account_usernames`.
+- Usernames are normalized to lowercase, 3–30 characters, and restricted to Latin letters, digits, dot, hyphen, and underscore.
+- The mapping table has RLS enabled. Browser roles `anon` and `authenticated` have no table grants or policies. The server-side function reads it with a Supabase secret key.
+- Existing Auth users created before username registration have no automatic username mapping and continue to sign in by email.
 
-Supabase Auth owns identity and credential storage. This milestone does not create application profile tables, role assignments, RLS policies, a private API, server-side session validation, or protected product routes. A valid browser session does not automatically authorize access to future application data.
+### Sign-in and session
 
-Required project URL and SMTP configuration is documented in [authentication.md](authentication.md). The authentication flow must not be described as fully production-verified until email confirmation and recovery have been tested on the live domain.
+- Email + password uses Supabase Auth `signInWithPassword` directly from the browser.
+- Username + password uses the `username-sign-in` Edge Function to resolve the username to the user's Auth email, authenticate with Supabase Auth, and return a session.
+- The browser stores the returned session through `supabase.auth.setSession`.
+- Supabase JS maintains the persistent browser session and automatic token refresh.
+- Password reset is requested by email; recovery updates the password through `updateUser`.
+- Sign-out uses Supabase Auth `signOut`.
+
+The username Edge Function is public by design because login precedes session creation. It has `verify_jwt = false`, restricts browser CORS to `https://ai-sistem.ru`, uses a publishable key for Auth password verification, and keeps its secret key in the Edge Function environment. It returns a generic invalid-credentials response for unknown usernames and incorrect passwords. Supabase Auth's password endpoint applies its own rate limits.
+
+The browser client uses the project's public URL and publishable key only. No secret/service-role key is present in website code.
+
+### Scope boundary
+
+The `account_usernames` mapping is not a full application profile system. This implementation does not add profile attributes, role assignments, product permissions, subscriptions, server-side page protection, or a general-purpose private API. A valid browser session does not automatically authorize access to future application data.
+
+Required project URL and SMTP configuration is documented in [authentication.md](authentication.md). Email confirmation, username login, password recovery, and all session flows must be tested on the live domain before authentication is described as production-verified.
 
 ## 6. Current capability boundary
 
-The public site provides the product landing page for the two directions, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, and a working initial email/password authentication client.
+The public site provides the product landing page for the two directions, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, and Supabase account registration/sign-in by email or username.
 
-No exchange integration, futures signal delivery, demo or real-account trading, AI expert execution, task orchestration, application profile database, roles, subscriptions, privileged API, or payment functionality is implemented in this repository.
+No exchange integration, futures signal delivery, demo or real-account trading, AI expert execution, task orchestration, application profile system, roles, subscriptions, or payment functionality is implemented in this repository.
 
 ## 7. Hosting and security
 
 GitHub Pages deployment, custom-domain configuration, DNS, and HTTPS are independent states. Do not change hosting or DNS settings without explicit authorization.
 
-The browser may contain only the Supabase publishable key. Never expose a secret key, service-role key, database password, or Supabase access token. When application data is introduced, define grants and Row Level Security policies before exposing tables. Do not use user-editable Auth metadata for authorization decisions.
+The browser may contain only the Supabase publishable key. Never expose a secret key, service-role key, database password, or Supabase access token. The username mapping table must remain inaccessible to browser roles. When additional application data is introduced, define grants and Row Level Security policies before exposing tables. Do not use user-editable Auth metadata for authorization decisions.
 
 ## 8. Architecture change process
 
