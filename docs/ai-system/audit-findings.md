@@ -76,7 +76,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 - No full application profile, roles, permissions, protected routes, subscriptions, or product data API are implemented.
 - The Bybit ticker uses public endpoints directly from the visitor's browser. Availability may vary by network or region; there is no proxy or alternate data provider. The component shows `CONNECTING` instead of simulated prices in production when live data is unavailable.
 - The ticker's signal, strategy, AI-expert, task-counter, and pipeline blocks are illustrative only; they do not represent actual AI jobs, trading signals, or execution stages.
-- No Content-Security-Policy declaration was found in repository source. External hosting/edge response headers were not checked as part of this source audit.
+- No Content-Security-Policy declaration was found in repository source, and the Cloudflare zone has no response-header transform ruleset. The live HTTP response header was not independently inspected.
 - A successful authentication does not grant authorization to future product data.
 - The automated CSS check is not a full CSS parser; the secret scan is pattern-based.
 - Repository source checks do not prove successful email delivery or live authentication.
