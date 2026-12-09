@@ -1,1 +1,89 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Статус авторизации AI-SISTEM."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#08090a"><title>Авторизация — AI-SISTEM</title><link rel="stylesheet" href="/styles/base.css"></head><body class="menu-page"><header class="site-header"><a class="brand" href="/" aria-label="AI-SISTEM — главная"><img class="brand-monogram" src="/assets/ai-system-as-mark.svg" alt="" width="34" height="34"><span>AI-SISTEM</span></a></header><main class="menu-page-main"><p class="menu-page-kicker">AI-SISTEM / ACCOUNT</p><h1>Авторизация<span>.</span></h1><p>Система регистрации и входа в AI-SISTEM пока не реализована. Доступ к авторизации появится после подготовки пользовательской среды и необходимых механизмов защиты.</p><div class="menu-page-status"><i></i> АВТОРИЗАЦИЯ В РАЗРАБОТКЕ</div><a class="menu-page-back" href="/">← Вернуться на главную</a></main></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Вход и регистрация в AI-SISTEM.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#08090a">
+  <title>Вход и регистрация — AI-SISTEM</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <script type="module" src="/scripts/auth.js"></script>
+</head>
+<body class="menu-page">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="AI-SISTEM — главная">
+      <img class="brand-monogram" src="/assets/ai-system-as-mark.svg" alt="" width="34" height="34">
+      <span>AI-SISTEM</span>
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <p class="menu-page-kicker">AI-SISTEM / ACCOUNT</p>
+    <h1>Ваш аккаунт<span>.</span></h1>
+    <p class="auth-intro">Войдите или создайте аккаунт, чтобы получить доступ к пользовательской среде AI-SISTEM по мере её развития.</p>
+
+    <section class="auth-card" id="auth-panel" aria-label="Вход и регистрация" hidden>
+      <div class="auth-tabs" role="group" aria-label="Выберите действие">
+        <button class="auth-tab" type="button" data-auth-mode="login" aria-pressed="true">Войти</button>
+        <button class="auth-tab" type="button" data-auth-mode="register" aria-pressed="false">Создать аккаунт</button>
+      </div>
+
+      <form class="auth-form" id="auth-form">
+        <label class="auth-field" id="name-field" for="full-name" hidden>
+          <span>Имя</span>
+          <input id="full-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Как к вам обращаться">
+        </label>
+
+        <label class="auth-field" for="email">
+          <span>Электронная почта</span>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="name@example.com" required>
+        </label>
+
+        <label class="auth-field" for="password">
+          <span>Пароль</span>
+          <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+        </label>
+
+        <label class="auth-field" id="password-confirm-field" for="password-confirm" hidden>
+          <span>Повторите пароль</span>
+          <input id="password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8">
+        </label>
+
+        <button class="auth-submit" id="auth-submit" type="submit">Войти</button>
+        <button class="auth-link-button" id="forgot-password" type="button">Забыли пароль?</button>
+        <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="auth-card auth-account-card" id="signed-in-panel" aria-live="polite" hidden>
+      <p class="auth-card-kicker">ACCOUNT STATUS</p>
+      <h2>Вы вошли в аккаунт</h2>
+      <p class="auth-account-email" id="signed-in-email"></p>
+      <p class="auth-account-note">Авторизация работает. Пользовательские разделы и дополнительные права доступа будут подключаться отдельно.</p>
+      <button class="auth-submit auth-submit-secondary" id="sign-out" type="button">Выйти из аккаунта</button>
+    </section>
+
+    <section class="auth-card" id="recovery-panel" aria-label="Смена пароля" hidden>
+      <p class="auth-card-kicker">ACCOUNT RECOVERY</p>
+      <h2>Новый пароль</h2>
+      <p class="auth-account-note">Введите новый пароль для вашего аккаунта.</p>
+      <form class="auth-form" id="recovery-form">
+        <label class="auth-field" for="new-password">
+          <span>Новый пароль</span>
+          <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required>
+        </label>
+        <button class="auth-submit" type="submit">Сохранить пароль</button>
+        <p class="auth-status" id="recovery-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <a class="menu-page-back" href="/">← Вернуться на главную</a>
+  </main>
+
+  <footer class="auth-footer">
+    <span>AI-SISTEM</span>
+    <span>SECURE ACCOUNT ACCESS</span>
+  </footer>
+</body>
+</html>
