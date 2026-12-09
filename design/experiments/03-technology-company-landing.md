@@ -1,6 +1,6 @@
 # Experiment 03 — Compact technology company landing page
 
-**Status:** A/S monogram header revision merged to main
+**Status:** Header uses the AI-SISTEM wordmark only
 **Preview:** `/design/`
 
 ## Goal
@@ -18,7 +18,7 @@ Present AI.SYSTEM as a technology company and public product, not as the authent
 - Replaced champagne/copper palette with black, neutral gray, and orange.
 - Added a full-height right-side menu panel, dimmed backdrop, close button, Escape handling, focus return, and background scroll lock.
 - Reduced navigation row height and typography without changing the panel width.
-- Retained the AI-SYSTEM wordmark and replaced the header symbol with a compact A/S monogram crossed by an orange gradient slash; the footer mark remains unchanged.
+- Removed the unapproved header symbol; the header now contains only the AI-SISTEM wordmark. The footer mark remains unchanged.
 - Kept all ecosystem footer links.
 - No authentication, plugins, downloads, social accounts, or other unimplemented product actions are presented as available.
 
@@ -28,4 +28,4 @@ Present AI.SYSTEM as a technology company and public product, not as the authent
 - Confirm orange accent intensity and overall visual balance.
 
 ## Decision
-The design preview remains isolated in `design/` and is not production code. The A/S monogram revision is merged to `main` in the design preview; browser/device rendering still requires review.
+The design preview remains isolated in `design/` and is not production code. The design preview header uses text only; browser/device rendering still requires review.
