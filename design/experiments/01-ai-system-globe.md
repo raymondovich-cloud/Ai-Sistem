@@ -1,40 +1,15 @@
 # Experiment 01 — AI.SYSTEM globe
 
-**Status:** Exploring — half-globe hero composition in review  
-**Preview:** [../index.html](../index.html)  
-**Created:** 2026-12-09
+**Status:** Superseded — rejected as the primary visual metaphor on 2026-12-09  
+**Preview:** [../index.html](../index.html) now points to Experiment 02.
 
-## Goal
+## Original goal
+Test a more expressive first-screen direction built around a rotating digital globe representing AI.SYSTEM as one conceptual system with specialized agents and examples of external models/tools.
 
-Test a more expressive first-screen direction built around a rotating digital globe that represents AI.SYSTEM itself: one conceptual system with specialized agents and examples of external models/tools.
+## Decision
+The globe was not retained as the primary metaphor. It communicated an abstract network but did not explain the product's purpose or the relationship between its system layer, specialized roles, tools, and workflows clearly enough. The design direction moved to **Experiment 02 — AI.SYSTEM architecture**, which uses a modular architecture visualization and product-oriented content sections.
 
-## Visual hypothesis
-
-- Dark spatial environment with layered light, depth, and restrained orange/cyan accents.
-- Large animated globe occupies the right side of the desktop hero.
-- The system core is visually distinct from its nodes.
-- Specialized agents are presented separately from external model/platform and coding-tool examples.
-- The globe remains decorative on the canvas layer; an accessible list below provides equivalent selection controls.
-
-## Prototype behavior
-
-- Procedural canvas globe with rotation, latitude/longitude grid, network connections, and selectable nodes.
-- Hovering a visible node updates the information card.
-- Agent chips below the hero select the corresponding conceptual node.
-- Motion is reduced when the operating system requests reduced motion.
-- On narrow screens the headline and controls remain on the left while the cropped globe stays on the right.
+The earlier globe implementation remains in the repository as a historical experiment but is no longer loaded by the current design preview.
 
 ## Accuracy boundary
-
-All agents and technology labels are illustrative placeholders for a design exploration. They do not indicate that these agents, providers, integrations, or capabilities are currently implemented or available in AI.SYSTEM.
-
-## Layout revision — 2026-12-09
-
-The hero now uses a full-bleed globe layer beginning immediately below the header. The canvas spans the entire hero instead of living inside a visible rectangular stage, so its transparent edges blend into the page background. The headline, description, and primary action remain above the globe layer and may overlap it. The sphere, network nodes, and their labels share one coordinate system so labels stay attached to the rotating globe. The same layered composition is retained on narrow screens. Browser verification on the target device is still required.
-
-## Review checklist
-
-- [ ] Review the visual hierarchy and globe scale on desktop.
-- [ ] Review labels and interaction on mobile.
-- [ ] Check contrast, keyboard focus, and reduced-motion behavior in a browser.
-- [ ] Decide whether the globe metaphor and color direction should be retained, revised, or rejected.
+The original globe and its labels were illustrative only. They did not indicate that the represented agents, providers, integrations, or capabilities were implemented or available.
