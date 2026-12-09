@@ -7,11 +7,9 @@ button{font:inherit}
 .page-shell{width:min(calc(100% - 88px),var(--shell));margin-inline:auto}
 .site-header{position:relative;z-index:20;width:min(calc(100% - 88px),1360px);height:78px;margin:auto;display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;gap:11px;font-size:14px;font-weight:760;letter-spacing:.11em}
-.brand-symbol{width:24px;height:24px;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;padding:4px;border:1px solid rgba(255,107,44,.55);border-radius:6px;background:rgba(255,107,44,.045)}
-.brand-symbol i{display:block;height:2px;border-radius:2px;background:var(--orange)}
-.brand-symbol i:nth-child(1){width:13px}
-.brand-symbol i:nth-child(2){width:9px;opacity:.8}
-.brand-symbol i:nth-child(3){width:5px;opacity:.6}
+.brand-monogram{width:34px;height:34px;flex:none;overflow:visible}
+.monogram-letter{fill:#f4f4f2}
+.monogram-slash{fill:url(#brand-slash-gradient);filter:drop-shadow(0 0 2px rgba(255,107,44,.55))}
 .header-caption{margin-left:auto;margin-right:32px;color:#777;font-size:8px;font-weight:700;letter-spacing:.18em}
 .menu-toggle{width:42px;height:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border:1px solid var(--line);border-radius:50%;background:#111;cursor:pointer;transition:border-color .2s,background .2s}
 .menu-toggle:hover{border-color:rgba(255,107,44,.7);background:#18110e}
