@@ -125,3 +125,8 @@ When implementation materially changes:
 3. Update the root README status.
 4. Add a dated history entry for significant milestones.
 5. Verify claims against the actual repository and available checks.
+
+
+## Language support
+
+The static website supports Russian (`ru`, default) and English (`en`). A language toggle is included in the header of the landing, authentication, password-recovery, and documentation pages. The selection is stored in browser `localStorage` under `ai-sistem-language` and applied without a page reload. The dependency-free `scripts/i18n.js` translates interface text and selected accessible/metadata attributes, including dynamically updated DOM text. This is a client-side presentation preference and does not change account data, URLs, or server-side behavior. Russian remains the source and fallback language for strings not yet translated.
