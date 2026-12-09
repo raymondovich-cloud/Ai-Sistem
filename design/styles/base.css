@@ -272,7 +272,7 @@ h2 { margin: 22px 0 0; font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1.05; l
 .fallback-node--one { top: 24%; left: 12%; }
 .fallback-node--two { top: 38%; right: 27%; }
 .fallback-node--three { top: 57%; left: 5%; }
-.fallback-node--four { bottom: 24%; right: 23%; }
+.fallback-node--four { bottom: 24%; right: 40%; }
 .fallback-node--five { bottom: 13%; left: 30%; }
 .fallback-node--six { top: 13%; right: 36%; }
 .fallback-node--seven { bottom: 38%; left: 28%; }
@@ -288,7 +288,7 @@ h2 { margin: 22px 0 0; font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1.05; l
 .floating-label--top { top: 13%; right: 7%; }
 .floating-label--bottom { bottom: 10%; left: 49%; }
 .node-card { right: 4%; bottom: 15%; }
-.scroll-cue { left: max(44px, calc((100vw - 1440px) / 2)); }
+.scroll-cue { z-index: 4; left: max(44px, calc((100vw - 1440px) / 2)); }
 
 @media (max-width: 1050px) and (min-width: 721px) {
   .hero { width: 100%; min-height: clamp(600px, calc(100svh - 86px), 720px); }
