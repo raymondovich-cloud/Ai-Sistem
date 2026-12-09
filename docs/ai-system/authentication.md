@@ -17,6 +17,7 @@ The `/auth/` page uses Supabase Auth from the browser through a pinned `@supabas
 - Password reset by email and password update after the recovery link is opened.
 - Sign-out.
 - Show/hide controls for password, password confirmation, and recovery password fields.
+- New registration and password recovery require at least 8 characters, including at least one lowercase Latin letter, one uppercase Latin letter, one digit, and one supported special character.
 
 ## Username rules and storage
 
@@ -51,6 +52,15 @@ The Edge Function reads the default `SUPABASE_SECRET_KEYS` and `SUPABASE_PUBLISH
 ## Supabase client configuration
 
 The browser client configuration is in `scripts/auth.js`. It uses the project's public URL and publishable key. A publishable key is intended for public clients; it is not a secret. Never put a secret key, legacy service-role key, database password, or Supabase access token in website files.
+
+## Password strength policy
+
+The browser validates password rules before signup and password recovery. Supabase Auth must enforce the same policy server-side; otherwise direct Auth API requests can bypass browser checks. In the project dashboard, open **Authentication → Sign In / Providers → Email** and set:
+
+- Minimum password length: `8`.
+- Password requirements: **Lowercase, uppercase, numbers, and symbols**.
+
+The browser validator accepts Supabase's documented special-character set. Supabase Auth remains the authoritative enforcement point. Strengthening the project policy can affect sign-in for existing accounts whose current passwords do not meet the new requirements; review Supabase behavior before enabling it for existing users.
 
 ## Required Supabase Dashboard configuration
 
