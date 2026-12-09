@@ -85,7 +85,7 @@ showDirectionFromHash();
   const SPEED=58;
   const PERIOD=1000;
   const CODE="if(buy){long()}else{short()} risk<=2%; sl=atr*1.5; tp=sl*2; 0101 ";
-  const WORDS="СИГНАЛЫ  AI-ЭКСПЕРТЫ  КРИПТОАНАЛИТИКА  КООРДИНАЦИЯ ЗАДАЧ  ";
+  const WORDS="СИГНАЛЫ  ";
   const motionQuery=window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let width=0;
