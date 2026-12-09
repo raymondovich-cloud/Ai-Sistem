@@ -27,7 +27,7 @@ Integration between these projects must be explicit, documented, and authorized.
 
 ## 3. Implemented website structure
 
-The production website is a dependency-free static website published by GitHub Pages from `main`. The authentication page uses the Supabase JavaScript client as a pinned browser ESM dependency.
+The production website is a static website published by GitHub Pages from `main`, without a build system or application framework. The authentication page uses one pinned Supabase JavaScript browser ESM dependency.
 
 - `index.html` — public landing page presenting the two product directions.
 - `styles/base.css` — shared production visual system, including account UI styles.
