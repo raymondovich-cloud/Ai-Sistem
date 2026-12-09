@@ -22,13 +22,17 @@ Test a more expressive first-screen direction built around a rotating digital gl
 - Hovering a visible node updates the information card.
 - Agent chips below the hero select the corresponding conceptual node.
 - Motion is reduced when the operating system requests reduced motion.
-- Responsive layout shifts the hero into a vertical composition on narrow screens.
+- On narrow screens the headline and controls remain on the left while the cropped globe stays on the right.
 
 ## Accuracy boundary
 
 All agents and technology labels are illustrative placeholders for a design exploration. They do not indicate that these agents, providers, integrations, or capabilities are currently implemented or available in AI.SYSTEM.
 
-## Layout revision — 2026-12-09\n\nThe hero is being revised to keep the headline, description, and primary action on the left while showing only the cropped half of a large rotating globe at the right edge. The globe center is intentionally positioned beyond the right edge of its clipped stage; the sphere therefore reads as a partial planetary form rather than a complete centered ball. The hero and the following section have reduced vertical spacing. On narrow screens the composition remains side-by-side, with the globe layered at the right. Browser verification on the target device is still required.\n\n## Review checklist
+## Layout revision — 2026-12-09
+
+The hero is being revised to keep the headline, description, and primary action on the left while showing only the cropped half of a large rotating globe at the right edge. The globe center is intentionally positioned beyond the right edge of its clipped stage; the sphere therefore reads as a partial planetary form rather than a complete centered ball. The hero and the following section have reduced vertical spacing. On narrow screens the composition remains side-by-side, with the globe layered at the right. Browser verification on the target device is still required.
+
+## Review checklist
 
 - [ ] Review the visual hierarchy and globe scale on desktop.
 - [ ] Review labels and interaction on mobile.
