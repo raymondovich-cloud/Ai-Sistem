@@ -86,6 +86,7 @@ The dedicated Supabase project is `AI-SISTEM.ru`, reference `vyrbjbmxtqahtwmnulm
 - The browser stores the returned session through `supabase.auth.setSession`.
 - Supabase JS maintains the persistent browser session and automatic token refresh.
 - Password reset is requested by email; recovery updates the password through `updateUser`.
+- Registration and password recovery validate a minimum of 8 characters, one lowercase Latin letter, one uppercase Latin letter, one digit, and one supported special character. The matching Supabase Auth password policy must also be enabled in the project dashboard for server-side enforcement.
 - Sign-out uses Supabase Auth `signOut`.
 
 The username Edge Function is public by design because login precedes session creation. It has `verify_jwt = false`, restricts browser CORS to `https://ai-sistem.ru`, uses a publishable key for Auth password verification, and keeps its secret key in the Edge Function environment. It returns a generic invalid-credentials response for unknown usernames and incorrect passwords. Supabase Auth's password endpoint applies its own rate limits.
