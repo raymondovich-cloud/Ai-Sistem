@@ -27,7 +27,7 @@ The REST response is reversed into chronological order before drawing. The compo
 
 ## Content Security Policy
 
-No CSP declaration was found in the repository source during implementation. If a CSP is later configured, include these origins in the existing `connect-src` directive:
+No CSP declaration was found in the repository source, and the Cloudflare zone has no `http_response_headers_transform` entrypoint ruleset. The live HTTP response header was not independently inspected. If a CSP is later configured, include these origins in the existing `connect-src` directive:
 
 ```text
 connect-src 'self' wss://stream.bybit.com https://api.bybit.com;
