@@ -1,4 +1,4 @@
-# AI System — Agent Contract
+# AI-SISTEM — Agent Contract
 
 **Document version:** 1.1.0  
 **Status:** Documentation workflow established  
@@ -8,7 +8,7 @@
 
 ## 1. Project identity
 
-AI System is a product for intelligent solutions based on artificial intelligence, AI tools, and automation of digital processes. It is part of the Raymondovich ecosystem.
+AI-SISTEM is a product for intelligent solutions based on artificial intelligence, AI tools, and automation of digital processes. It is part of the Raymondovich ecosystem.
 
 This repository is the public AI System website and its directly related product-facing code. It is not the repository for every project in the ecosystem.
 
@@ -122,7 +122,7 @@ Do not alter DNS or hosting settings merely to clear a pending status without id
 
 ## 8. Product and content accuracy
 
-- Use the product name **AI System** in prose and **AI.SYSTEM** only where the visual identity calls for it.
+- Use the product name **AI-SISTEM** consistently in prose, interface text, metadata, and documentation.
 - Describe AI System as an AI tools and automation product; do not claim specific capabilities unless they exist in the code or are explicitly approved as roadmap copy.
 - Keep the relationship to Raymondovich accurate: AI System is part of the ecosystem, not a replacement for the ecosystem entry point.
 - Clearly label planned, experimental, unavailable, and production-ready functionality.

@@ -1,10 +1,10 @@
 # AI System Design Layer
 
-**Status:** Active visual exploration  
+**Status:** Approved design transferred to production; preview retained  
 **Scope:** Visual design, design-system exploration, and isolated prototypes for ai-sistem.ru.
 
 ## Purpose
-The design/ directory is the isolated workspace for visual design. The selected design is transferred into production only after explicit user approval.
+The design/ directory is the isolated workspace and archive for visual design. The currently approved monochrome direction has been transferred to the production root after explicit user approval.
 
 ## Structure
 - index.html — current design preview entry point, served at /design/.
@@ -33,4 +33,4 @@ The design/ directory is the isolated workspace for visual design. The selected 
 ## Current exploration
 **Experiment 02 — AI.SYSTEM architecture** is the active direction. It replaces the globe metaphor with a product-led architecture visualization: a central system layer, illustrative specialized roles, application areas, external technology examples, and a transparent product-evolution section.
 
-The preview is a static design concept only. It does not claim that the represented agents, integrations, workflows, or application capabilities are currently implemented.
+The current preview remains a static design concept. Production code is maintained at the repository root; the preview is not the canonical production entry point.
