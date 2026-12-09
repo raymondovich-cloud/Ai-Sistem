@@ -1,6 +1,6 @@
 # Experiment 03 — Compact technology company landing page
 
-**Status:** A/S monogram header revision prepared for review
+**Status:** A/S monogram header revision merged to main
 **Preview:** `/design/`
 
 ## Goal
@@ -28,4 +28,4 @@ Present AI.SYSTEM as a technology company and public product, not as the authent
 - Confirm orange accent intensity and overall visual balance.
 
 ## Decision
-The design preview remains isolated in `design/` and is not production code. The A/S monogram revision is isolated in a review branch; browser/device rendering still requires review.
+The design preview remains isolated in `design/` and is not production code. The A/S monogram revision is merged to `main` in the design preview; browser/device rendering still requires review.
