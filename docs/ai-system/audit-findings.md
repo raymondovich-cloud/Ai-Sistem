@@ -49,7 +49,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 
 ## 3. Navigation drawer audit
 
-The landing-page drawer contains only the agreed navigation entries: Home, Tariffs and packages, Profile (visible only when a Supabase session exists), Settings, and a state-dependent Authorization / Sign out action. Tariffs, Profile, and Settings are disabled and marked `СКОРО`; no non-existent route is linked. The menu-auth module reads the persisted session and listens for Supabase Auth state changes. Sign-out calls `supabase.auth.signOut()` and leaves the signed-in state intact if the request fails.
+The landing-page drawer contains the agreed primary entries: Home, Tariffs and packages, Profile (visible only when a Supabase session exists), Settings, and a state-dependent Authorization / Sign out action. Tariffs, Profile, and Settings are disabled and marked `СКОРО`; no non-existent route is linked. The secondary area contains Documentation, Instagram, Telegram, YouTube, Threads, GitHub, and the Raymondovich ecosystem link, each with an inline SVG icon. The menu-auth module reads the persisted session and listens for Supabase Auth state changes. Sign-out calls `supabase.auth.signOut()` and leaves the signed-in state intact if the request fails.
 
 The drawer state is source-verified but has not been exercised in a real browser with authenticated and unauthenticated sessions.
 
