@@ -149,7 +149,15 @@
   "Настройки": "Settings",
   "Выйти": "Sign out",
   "СКОРО": "COMING SOON",
-  "Не удалось выйти из аккаунта. Попробуйте ещё раз.": "Could not sign out. Please try again."
+  "Не удалось выйти из аккаунта. Попробуйте ещё раз.": "Could not sign out. Please try again.",
+  "Дополнительные ссылки": "Additional links",
+  "Социальные сети и ресурсы": "Social networks and resources",
+  "Instagram": "Instagram",
+  "Telegram": "Telegram",
+  "YouTube": "YouTube",
+  "Threads": "Threads",
+  "GitHub": "GitHub",
+  "Экосистема Raymondovich": "Raymondovich ecosystem"
 };
   let language = "ru";
   try {
