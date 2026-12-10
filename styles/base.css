@@ -247,3 +247,9 @@ h1 span,h2 span{color:#92979e}.hero h1 span{color:#f4f4f5}
 .menu-auth-status{margin:12px 0 0;color:#d0a6a6;font-size:12px;line-height:1.5}
 .menu-auth-status[hidden]{display:none}
 @media(max-width:680px){.menu-primary{padding-top:14px}.menu-action{min-height:54px;font-size:15px}.menu-account{padding-top:14px}}
+
+
+/* Drawer section order: primary links, account actions, then community links */
+.menu-account{margin-top:0;padding-top:18px;border-top:0}
+.menu-community{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:680px){.menu-account,.menu-community{padding-top:14px}}
