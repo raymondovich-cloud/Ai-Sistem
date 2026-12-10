@@ -143,6 +143,13 @@
   "Карусель продуктовых направлений": "Product areas carousel",
   "Направление 1 из 2": "Area 1 of 2",
   "Направление 2 из 2": "Area 2 of 2"
+  "Главная": "Home",
+  "Тарифы и пакеты": "Plans and pricing",
+  "Профиль": "Profile",
+  "Настройки": "Settings",
+  "Выйти": "Sign out",
+  "СКОРО": "COMING SOON",
+  "Не удалось выйти из аккаунта. Попробуйте ещё раз.": "Could not sign out. Please try again.",
 };
   let language = "ru";
   try {
