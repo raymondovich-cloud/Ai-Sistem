@@ -31,7 +31,7 @@ python3 .github/scripts/check_site.py css
 python3 .github/scripts/check_site.py structure
 python3 .github/scripts/check_site.py secrets
 python3 .github/scripts/check_site.py i18n
-for file in scripts/i18n.js scripts/auth.js scripts/password-recovery.js scripts/landing.js; do node --check "$file"; done
+for file in scripts/i18n.js scripts/auth.js scripts/password-recovery.js scripts/landing.js scripts/menu-auth.js; do node --check "$file"; done
 ```
 
 The Python checks use the standard library. The JavaScript syntax check requires Node.js; neither check adds a runtime dependency to the website.
