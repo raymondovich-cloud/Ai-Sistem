@@ -117,7 +117,8 @@ h1 span,h2 span{color:#92979e}.hero h1 span{color:#f4f4f5}
 .faq-item summary::after{content:"+";flex:none;color:#858a91;font-size:18px;font-weight:300}
 .faq-item[open] summary::after{content:"−"}
 .faq-item p{margin:0;padding:0 24px 15px 0;color:#969ba2;font-size:12px;line-height:1.65}
-.menu-community{margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.menu-secondary{padding:8px 0 12px;display:grid;gap:2px;border-bottom:1px solid var(--line)}
+.menu-community{margin-top:0;padding-top:20px;border-top:1px solid var(--line)}
 .menu-social-link{min-height:34px;display:flex;align-items:center;gap:12px;margin-top:7px;color:#dfe1e4;font-size:13px;font-weight:560;transition:color .2s}
 .menu-social-link:first-child{margin-top:0}
 .menu-social-link svg{width:22px;height:22px;flex:none;color:#e7e9ec}
