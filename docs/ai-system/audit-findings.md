@@ -1,6 +1,6 @@
 # AI-SISTEM — Implementation Audit
 
-**Audit version:** 1.7.0  
+**Audit version:** 1.8.0  
 **Last verified:** 2026-12-10  
 **Scope:** Public website source, Supabase Auth integration, username sign-in backend, password-policy validation, dedicated email-only password-recovery request page, password confirmation on the recovery callback, and repository quality workflow, and public Bybit market-data ticker.
 
@@ -21,7 +21,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Language coverage | Auth messages, page metadata, navigation ARIA labels | Known missing auth translations and page descriptions added; full browser coverage remains unverified |
 | Visual system | `styles/base.css`, monochrome palette | Implemented |
 | Brand mark | `assets/ai-system-as-mark.svg` | Implemented |
-| Navigation drawer and product carousel | `scripts/landing.js` | Implemented in source |
+| Navigation drawer and product carousel | `scripts/landing.js`, `scripts/menu-auth.js`, `index.html` | Compact drawer; Home, planned tariff/settings placeholders, session-dependent Profile visibility, and Auth/Sign out state switch through Supabase Auth; product carousel implemented in source |
 | Live market ticker | `scripts/market-strip.js`, `index.html`, `styles/base.css` | Browser-side Bybit public spot WebSocket and REST history for BTC/USDT and ETH/USDT; read-only market display |
 | Documentation page | `docs/index.html` | Introductory static page |
 | Authentication UI | `auth/index.html`, `auth/recovery/index.html` | Registration, email/username sign-in, dedicated email-only password-reset request page, explicit recovery callback screen with password confirmation, password visibility and password-rule hints |
@@ -35,7 +35,7 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Password policy | `scripts/auth.js` and `auth/index.html` | Client validation for signup and recovery; Supabase server-side policy still requires dashboard configuration and verification |
 | Password recovery | `auth/recovery/index.html`, `scripts/password-recovery.js`, `scripts/auth.js` | Dedicated email-only request page and password-update callback with matching-password confirmation implemented; live end-to-end reset remains to be tested |
 | Sign-out | Supabase Auth `signOut` | Implemented in client; live session not yet tested |
-| Application profile database | No full profile table | Not implemented; username mapping is not a profile system |
+| Application profile database | No full profile table | Not implemented; username mapping is not a profile system. The menu's Profile item is a disabled, session-dependent placeholder only |
 | Roles and authorization | No role model or product RLS policies | Not implemented |
 | Private product routes/API | No server-side page protection or general private API | Not implemented |
 | Demonstration ticker blocks | `scripts/market-strip.js` | SIGNAL, STRATEGY, AI EXPERTS, TASKS, and BACKTEST → DEMO → LIVE are visual demonstrations, not live product state |
@@ -47,7 +47,13 @@ The database mapping and Edge Function are deployed to the AI-SISTEM Supabase pr
 | Payments/subscriptions | Not found | Not implemented |
 | Automated quality checks | `.github/scripts/check_site.py` and workflow | Six quality jobs passed in Actions run #87 (localization coverage and JavaScript syntax included); the final PR-gate job was cancelled when a newer commit superseded the run |
 
-## 3. Language localization audit
+## 3. Navigation drawer audit
+
+The landing-page drawer contains only the agreed navigation entries: Home, Tariffs and packages, Profile (visible only when a Supabase session exists), Settings, and a state-dependent Authorization / Sign out action. Tariffs, Profile, and Settings are disabled and marked `СКОРО`; no non-existent route is linked. The menu-auth module reads the persisted session and listens for Supabase Auth state changes. Sign-out calls `supabase.auth.signOut()` and leaves the signed-in state intact if the request fails.
+
+The drawer state is source-verified but has not been exercised in a real browser with authenticated and unauthenticated sessions.
+
+## 4. Language localization audit
 
 The localization mechanism was revised after a source-level functional audit.
 
@@ -59,7 +65,7 @@ The localization mechanism was revised after a source-level functional audit.
 
 **Verification boundary:** these findings are based on source inspection. The repository workflow does not execute a real browser. RU→EN→RU, EN→RU→EN, persistence after reload, Safari/Chrome rendering, and live Supabase authentication scenarios remain unverified until browser testing is run.
 
-## 4. Supabase project
+## 5. Supabase project
 
 - Project: `AI-SISTEM.ru`
 - Project reference: `vyrbjbmxtqahtwmnulmu`
@@ -68,7 +74,7 @@ The localization mechanism was revised after a source-level functional audit.
 - Browser client uses the public project URL and publishable key only.
 - Username lookup uses the Edge Function's server-side secret key; no secret is stored in Git or browser code.
 
-## 5. Required external configuration and open checks
+## 6. Required external configuration and open checks
 
 1. Confirm the Supabase Site URL is `https://ai-sistem.ru`.
 2. Confirm the exact redirect URL `https://ai-sistem.ru/auth/` is in the Auth redirect allow list.
@@ -80,7 +86,7 @@ The localization mechanism was revised after a source-level functional audit.
 8. Decide separately whether repository quality checks should be required for merging through branch protection/rulesets.
 9. Test direct Bybit WebSocket and REST connectivity from representative visitor networks and regions; decide separately whether a proxy or alternate data provider is needed.
 
-## 6. Confirmed limitations
+## 7. Confirmed limitations
 
 - Authentication is client-side on a static GitHub Pages site, with username resolution handled by one Supabase Edge Function.
 - A publishable key is public by design; the secret key is confined to the Edge Function environment.
@@ -95,7 +101,7 @@ The localization mechanism was revised after a source-level functional audit.
 - The automated CSS check is not a full CSS parser; the secret scan is pattern-based.
 - Repository source checks do not prove successful email delivery or live authentication.
 
-## 7. Open work
+## 8. Open work
 
 1. Complete Supabase Auth URL and SMTP configuration.
 2. Run end-to-end registration and authentication tests, including username sign-in, on the deployed domain.
@@ -103,6 +109,6 @@ The localization mechanism was revised after a source-level functional audit.
 4. Define profile data, roles, authorization rules, and RLS only when the corresponding user-facing functionality is specified.
 5. Independently verify the Pages deployment and public rendering.
 
-## 8. Audit maintenance
+## 9. Audit maintenance
 
 Update this file when implementation, architecture, security boundaries, or deployment evidence materially changes. Keep historical details in `docs/history/`.
