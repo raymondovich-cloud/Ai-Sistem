@@ -73,7 +73,7 @@ jobs:
         run: python3 .github/scripts/check_site.py i18n
       - name: Check JavaScript syntax
         run: |
-          for file in scripts/i18n.js scripts/auth.js scripts/password-recovery.js scripts/landing.js; do
+          for file in scripts/i18n.js scripts/auth.js scripts/password-recovery.js scripts/landing.js scripts/menu-auth.js; do
             node --check "$file"
           done
 
