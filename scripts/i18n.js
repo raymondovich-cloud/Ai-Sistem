@@ -142,7 +142,7 @@
   "Живые спотовые котировки BTC/USDT и ETH/USDT от Bybit, сигнал, пример кода, демонстрационные AI-эксперты, счётчик задач и этапы стратегии.": "Live BTC/USDT and ETH/USDT spot quotes from Bybit, signal, code example, AI expert demonstrations, task counter and strategy stages.",
   "Карусель продуктовых направлений": "Product areas carousel",
   "Направление 1 из 2": "Area 1 of 2",
-  "Направление 2 из 2": "Area 2 of 2"
+  "Направление 2 из 2": "Area 2 of 2",
   "Главная": "Home",
   "Тарифы и пакеты": "Plans and pricing",
   "Профиль": "Profile",
