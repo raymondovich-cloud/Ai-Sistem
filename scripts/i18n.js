@@ -149,7 +149,7 @@
   "Настройки": "Settings",
   "Выйти": "Sign out",
   "СКОРО": "COMING SOON",
-  "Не удалось выйти из аккаунта. Попробуйте ещё раз.": "Could not sign out. Please try again.",
+  "Не удалось выйти из аккаунта. Попробуйте ещё раз.": "Could not sign out. Please try again."
 };
   let language = "ru";
   try {
