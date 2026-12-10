@@ -1,6 +1,6 @@
 # AI-SISTEM — Architecture
 
-**Document version:** 1.6.0  
+**Document version:** 1.7.0  
 **Status:** Public website with Supabase authentication and a read-only Bybit spot ticker  
 **Last verified:** 2026-12-10  
 **Repository:** `raymondovich-cloud/Ai-Sistem`
@@ -31,7 +31,8 @@ The production website is a static website published by GitHub Pages from `main`
 
 - `index.html` — public landing page presenting the two product directions.
 - `styles/base.css` — shared production visual system, including account UI styles.
-- `scripts/landing.js` — interaction layer for the navigation drawer and product-direction carousel.
+- `scripts/landing.js` — interaction layer for opening/closing the navigation drawer and product-direction carousel.
+- `scripts/menu-auth.js` — reads the Supabase browser session and switches the drawer between sign-in and sign-out states.
 - `scripts/market-strip.js` — isolated canvas component for the live BTC/USDT and ETH/USDT spot ticker.
 - `scripts/supabase-client.js` — shared browser Supabase client configuration.
 - `scripts/auth.js` — registration, email/username sign-in, recovery-link handling, and account session state.
@@ -105,7 +106,9 @@ Required project URL and SMTP configuration is documented in [authentication.md]
 
 ## 6. Current capability boundary
 
-The public site provides the product landing page for the two directions, a navigation drawer with FAQ and GitHub repository link, an introductory documentation page, Supabase account registration/sign-in by email or username, and a live spot-market ticker for BTC/USDT and ETH/USDT. The ticker reads public Bybit V5 data directly in the visitor's browser; its signal, strategy code, AI-expert, task-counter, and BACKTEST → DEMO → LIVE blocks are illustrative visuals, not connected product operations.
+The public site provides the product landing page for the two directions, a compact navigation drawer with Home, planned tariff/settings entries, session-dependent profile visibility, and Supabase sign-in/sign-out controls, an introductory documentation page, Supabase account registration/sign-in by email or username, and a live spot-market ticker for BTC/USDT and ETH/USDT.
+
+The drawer reads the current Supabase session on page load and listens for Auth state changes. Signed-out visitors see `Авторизация`; authenticated visitors see `Профиль` and `Выйти`. The profile, tariff, and settings entries are intentionally disabled and marked `СКОРО`; they do not imply that profile pages, subscriptions, settings, or payment functions exist. The profile entry is a visual placeholder only and does not provide authorization or a protected route. The ticker reads public Bybit V5 data directly in the visitor's browser; its signal, strategy code, AI-expert, task-counter, and BACKTEST → DEMO → LIVE blocks are illustrative visuals, not connected product operations.
 
 The market ticker is a read-only display of public Bybit spot market data. It does not connect to a trading account, submit orders, generate actual trading signals, or provide strategy execution. Its signal, strategy, AI-expert, task-counter, and pipeline elements are demonstrations only. No private exchange integration, futures signal delivery, demo or real-account trading, AI expert execution, task orchestration, application profile system, roles, subscriptions, or payment functionality is implemented in this repository.
 
