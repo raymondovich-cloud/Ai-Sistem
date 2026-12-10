@@ -250,6 +250,6 @@ h1 span,h2 span{color:#92979e}.hero h1 span{color:#f4f4f5}
 
 
 /* Drawer section order: primary links, account actions, then community links */
-.menu-account{margin-top:0;padding-top:18px;border-top:1px solid var(--line)}
+.menu-account{margin-top:0;padding-top:18px;border-top:0}
 .menu-community{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
 @media(max-width:680px){.menu-account,.menu-community{padding-top:14px}}
